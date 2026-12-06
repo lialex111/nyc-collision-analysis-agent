@@ -1,5 +1,33 @@
 # NYC Collision Analysis Agent
 
+## Run locally
+
+Set `OPENROUTER_API_KEY` and `DATABASE_READONLY_URL` in the root `.env`.
+Python analysis also requires `E2B_API_KEY`; Langfuse keys are optional.
+Install the Python dependencies and start the API from the project root:
+
+```
+python -m pip install -r requirements.txt
+python -m uvicorn src.api:app --host 127.0.0.1 --port 8000
+```
+
+In another terminal, with Node.js 22.18 or newer:
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` to ask a question. Analysis steps expand to show
+the SQL or Python and a result preview; step errors appear in their own cards.
+The agent can also render line or bar charts with up to 100 data points.
+To use a different API URL, set `VITE_API_URL` in `frontend/.env.local` before
+starting or building the frontend. Vite variables are public, so do not put
+secrets in them.
+
+The API is for local development: it has no authentication or rate limit.
+Do not expose it publicly without adding abuse protection and configuring CORS.
 
 ## Data sources
 

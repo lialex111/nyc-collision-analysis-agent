@@ -1,0 +1,14 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172a35;
+  background: #f2f6f5;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, textarea { font: inherit; }
+button:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid #e49639;
+  outline-offset: 3px;
+}

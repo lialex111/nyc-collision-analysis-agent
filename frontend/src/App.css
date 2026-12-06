@@ -1,0 +1,36 @@
+main { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+header { margin-bottom: 32px; }
+h1 { margin: 8px 0; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.04em; }
+header p { color: #536871; }
+.eyebrow { color: #126a65; font-size: .75rem; font-weight: 800; letter-spacing: .12em; }
+form, .response, .about { background: white; border: 1px solid #d5e2df; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+label, h4 { display: block; font-size: .85rem; font-weight: 700; margin: 0 0 8px; }
+textarea { display: block; resize: vertical; width: 100%; padding: 12px; border: 1px solid #aebfbc; border-radius: 7px; color: inherit; }
+.actions { display: flex; gap: 10px; margin-top: 14px; }
+button { cursor: pointer; border: 0; border-radius: 6px; padding: 10px 18px; font-weight: 700; color: white; background: #126a65; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.secondary { color: #126a65; background: #e6f1ef; }
+.response h2 { font-size: 1.15rem; overflow-wrap: anywhere; }
+.answer { white-space: pre-wrap; line-height: 1.65; margin: 20px 0; }
+h3 { font-size: 1rem; margin-top: 28px; }
+.step, .citations { border: 1px solid #d5e2df; border-radius: 8px; margin-top: 10px; }
+summary { cursor: pointer; font-weight: 700; }
+.step summary { padding: 14px; display: flex; justify-content: space-between; gap: 12px; }
+.step summary::before { content: '▸'; }
+.step[open] summary::before { content: '▾'; }
+.step summary span:first-of-type { flex: 1; }
+.step-content { padding: 0 14px 14px; }
+.step-status { color: #52716a; font-size: .8rem; }
+.step-error, .error { color: #a52e28; }
+pre { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: #f3f6f5; border-radius: 6px; padding: 12px; font-size: .82rem; max-height: 300px; }
+.citations { padding: 14px; }
+.citations h4 { margin-top: 14px; }
+.chart { margin: 24px 0; }
+.chart figcaption { font-weight: 700; margin-bottom: 12px; }
+.chart-plot { width: 100%; height: 320px; }
+.chart details { margin-top: 12px; }
+.chart-table { overflow-x: auto; }
+.chart table { border-collapse: collapse; margin-top: 10px; }
+.chart th, .chart td { border-bottom: 1px solid #d5e2df; padding: 6px 12px; text-align: left; }
+.about { color: #536871; line-height: 1.55; }
+@media (max-width: 500px) { main { padding: 28px 14px; } form, .response, .about { padding: 18px; } }

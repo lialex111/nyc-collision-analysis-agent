@@ -10,8 +10,9 @@ from pglast.stream import RawStream
 from pglast.visitors import Visitor
 from psycopg import sql
 
+from src.charts import ChartData, create_chart
 from src.config import get_setting
-from src.python_sandbox import SandboxRun
+from src.python_sandbox import MAX_CODE_CHARS, SandboxRun
 
 READER_ROLE = "nyc_agent_reader"
 MAX_ROWS = 100
@@ -250,13 +251,24 @@ TOOL_REGISTRY = {
                 "code": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 20_000,
+                    "maxLength": MAX_CODE_CHARS,
                 }
             },
             "required": ["code"],
             "additionalProperties": False,
         },
         handler=SandboxRun.run,
+    ),
+    "create_chart": ToolSpec(
+        name="create_chart",
+        description=(
+            "Create a line or bar chart from verified query or Python results. "
+            "Use at most 100 data points and 8 numeric series. Every row must "
+            "contain exactly the x key and series keys; series values may be "
+            "numeric or null. Do not invent values."
+        ),
+        parameters=ChartData.model_json_schema(),
+        handler=create_chart,
     ),
 }
 TOOLS = [spec.openai_definition() for spec in TOOL_REGISTRY.values()]

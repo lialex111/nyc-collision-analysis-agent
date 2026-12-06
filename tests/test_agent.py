@@ -17,24 +17,6 @@ class FakeMessage:
         self.content = content
         self.tool_calls = tool_calls or []
 
-    def model_dump(self, exclude_none=False):
-        message = {"role": "assistant", "content": self.content}
-        if self.tool_calls:
-            message["tool_calls"] = [
-                {
-                    "id": call.id,
-                    "type": "function",
-                    "function": {
-                        "name": call.function.name,
-                        "arguments": call.function.arguments,
-                    },
-                }
-                for call in self.tool_calls
-            ]
-        if exclude_none:
-            return {key: value for key, value in message.items() if value is not None}
-        return message
-
 
 def tool_call(name, arguments="{}", call_id="call-1"):
     return SimpleNamespace(
@@ -54,10 +36,34 @@ class FakeClient:
     def create(self, **kwargs):
         self.requests.append(kwargs)
         message = next(self.messages)
-        return SimpleNamespace(
-            choices=[SimpleNamespace(message=message)],
-            usage=SimpleNamespace(prompt_tokens=10, completion_tokens=5),
-        )
+        calls = [
+            SimpleNamespace(index=index, id=call.id, function=call.function)
+            for index, call in enumerate(message.tool_calls)
+        ]
+        chunks = [
+            SimpleNamespace(
+                choices=[
+                    SimpleNamespace(
+                        delta=SimpleNamespace(content=message.content, tool_calls=calls),
+                        finish_reason="tool_calls" if calls else "stop",
+                    )
+                ],
+                usage=None,
+            ),
+            SimpleNamespace(
+                choices=[], usage=SimpleNamespace(prompt_tokens=10, completion_tokens=5)
+            ),
+        ]
+
+        class FakeStream:
+            def __iter__(self):
+                return iter(chunks)
+
+            def close(self):
+                pass
+
+        assert kwargs["stream"] is True
+        return FakeStream()
 
 
 @pytest.fixture(autouse=True)
@@ -94,6 +100,10 @@ def test_agent_calls_registered_tool_and_returns_final_answer(monkeypatch):
     assert result.stop_reason == "completed"
     assert result.steps == 2
     assert result.tool_calls == 1
+    assert (result.input_tokens, result.output_tokens) == (20, 10)
+    assert [message["role"] for message in result.history] == [
+        "system", "user", "assistant", "tool", "assistant"
+    ]
     tool_message = next(message for message in result.history if message["role"] == "tool")
     assert tool_message["tool_call_id"] == "call-1"
     assert "untrusted_tool_output" in tool_message["content"]
@@ -189,6 +199,25 @@ def test_agent_returns_model_answer_without_tool_calls():
     assert result.final_answer == "No collisions found."
     assert result.tool_calls == 0
     assert result.stop_reason == "completed"
+
+
+def test_agent_returns_validated_chart_data():
+    chart = {
+        "type": "line",
+        "x_key": "month",
+        "series": ["crashes"],
+        "data": [{"month": "January", "crashes": 3}],
+    }
+    client = FakeClient([
+        FakeMessage(tool_calls=[tool_call("create_chart", json.dumps(chart))]),
+        FakeMessage(content="Here is the chart."),
+    ])
+
+    result = agent.run_agent("Chart crashes.", client=client)
+
+    assert result.final_answer == "Here is the chart."
+    assert result.chart_data is not None
+    assert result.chart_data.model_dump() == chart
 
 
 def test_agent_caps_model_steps():
@@ -539,7 +568,10 @@ def test_sandbox_is_killed_when_model_fails_after_python(monkeypatch):
     ],
 )
 def test_invalid_tool_calls_return_explicit_errors(name, arguments):
-    content, _, failed = agent._execute_tool(name, arguments, python_sandbox.SandboxRun())
+    parsed, malformed = agent._parse_arguments(arguments)
+    content, _, failed = agent._execute_tool(
+        name, parsed, malformed, python_sandbox.SandboxRun()
+    )
 
     assert failed is True
     assert "error" in content

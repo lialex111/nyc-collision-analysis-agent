@@ -1,0 +1,96 @@
+import asyncio
+import json
+import logging
+from contextlib import asynccontextmanager, closing
+from threading import Event
+from typing import Any, AsyncIterator
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, Field, field_validator
+
+from src.agent import stream_agent
+from src.tracing import flush_langfuse
+
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    try:
+        yield
+    finally:
+        await asyncio.to_thread(flush_langfuse)
+
+
+app = FastAPI(title="NYC Collision Analysis Agent", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
+
+
+class ChatRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=4000)
+
+    @field_validator("question")
+    @classmethod
+    def question_not_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Question must not be blank.")
+        return value
+
+
+def _sse(event: dict[str, Any]) -> str:
+    return f"event: {event['type']}\ndata: {json.dumps(event, ensure_ascii=False, default=str)}\n\n"
+
+
+async def _events(question: str) -> AsyncIterator[str]:
+    loop = asyncio.get_running_loop()
+    queue: asyncio.Queue[dict[str, Any] | None] = asyncio.Queue()
+    cancelled = Event()
+
+    def send(event: dict[str, Any] | None) -> None:
+        try:
+            loop.call_soon_threadsafe(queue.put_nowait, event)
+        except RuntimeError:
+            if not loop.is_closed():
+                raise
+
+    def produce() -> None:
+        try:
+            with closing(stream_agent(question)) as events:
+                for event in events:
+                    if cancelled.is_set():
+                        break
+                    send(event)
+        except Exception as exc:
+            logger.error("Agent stream failed: %s", type(exc).__name__)
+            if not cancelled.is_set():
+                send({"type": "error", "message": "The agent could not complete the request."})
+        finally:
+            send(None)
+
+    task = asyncio.create_task(asyncio.to_thread(produce))
+    try:
+        while True:
+            event = await queue.get()
+            if event is None:
+                break
+            yield _sse(event)
+    finally:
+        cancelled.set()
+        if task.done():
+            await task
+
+
+@app.post("/chat/stream")
+async def chat_stream(request: ChatRequest) -> StreamingResponse:
+    return StreamingResponse(
+        _events(request.question),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )

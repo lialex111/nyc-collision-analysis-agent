@@ -109,6 +109,22 @@ def test_python_tool_caps_combined_stdout_and_results(monkeypatch):
     assert result["output"].endswith("[Output truncated.]")
 
 
+def test_python_execution_error_is_reported_with_output(monkeypatch):
+    sandbox = FakeSandbox()
+    sandbox.run_code = lambda code, timeout: SimpleNamespace(
+        logs=SimpleNamespace(stdout=[], stderr=[]),
+        results=[],
+        error=SimpleNamespace(name="ValueError", value="bad input"),
+    )
+    monkeypatch.setattr(python_sandbox, "_create_sandbox", lambda: sandbox)
+    with python_sandbox.sandbox_run() as run:
+        run.set_query_result({"columns": ["value"], "rows": []})
+        result = run.run("raise ValueError('bad input')")
+
+    assert result["error"] == "ValueError"
+    assert "bad input" in result["output"]
+
+
 def test_e2b_sandbox_is_created_without_network_or_forwarded_secrets(monkeypatch):
     calls = []
     monkeypatch.setenv("E2B_API_KEY", "host-only-test-key")

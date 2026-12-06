@@ -95,13 +95,16 @@ class SandboxRun:
         if truncated:
             marker = "\n[Output truncated.]"
             combined = combined[: MAX_OUTPUT_CHARS - len(marker)] + marker
-        return {
+        response: dict[str, object] = {
             "output": combined,
             "truncated": truncated,
             "data_rows": len(result["rows"]),
             "data_truncated": bool(result.get("truncated", False)),
             "data_file": DATA_FILE,
         }
+        if execution_error is not None:
+            response["error"] = str(getattr(execution_error, "name", "PythonError"))
+        return response
 
     def close(self) -> None:
         if self._sandbox is not None:
