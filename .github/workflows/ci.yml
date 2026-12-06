@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+
+  fixture-eval:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_postgres
+          POSTGRES_DB: collisions
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d collisions"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Restore fixture and create reader
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker cp tests/fixtures/ci/ci_fixture.dump "$POSTGRES_CONTAINER:/tmp/ci_fixture.dump"
+          docker exec "$POSTGRES_CONTAINER" pg_restore -U postgres -d collisions --exit-on-error --no-owner --no-acl /tmp/ci_fixture.dump
+          docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -d collisions -v ON_ERROR_STOP=1 < sql/create_reader_role.sql
+          docker exec "$POSTGRES_CONTAINER" psql -U postgres -d collisions -v ON_ERROR_STOP=1 -c "ALTER ROLE nyc_agent_reader PASSWORD 'ci_reader'"
+      - name: Run five-task evaluation
+        env:
+          DATABASE_READONLY_URL: postgresql://nyc_agent_reader:ci_reader@127.0.0.1:5432/collisions
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::OPENROUTER_API_KEY is unavailable."
+            exit 1
+          fi
+          python -m src.evaluation --tasks-file tests/fixtures/ci/eval_tasks_ci.json --no-faults --output results/ci_eval.json
+      - name: Upload evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-evaluation-report
+          path: results/ci_eval.json
+          if-no-files-found: warn

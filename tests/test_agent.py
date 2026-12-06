@@ -201,6 +201,34 @@ def test_agent_returns_model_answer_without_tool_calls():
     assert result.stop_reason == "completed"
 
 
+def test_agent_records_reported_cost_and_marks_missing_cost_unknown():
+    client = FakeClient([FakeMessage(content="Done.")])
+    create = client.create
+
+    def with_cost(**kwargs):
+        stream = create(**kwargs)
+        chunks = list(stream)
+        chunks[-1].usage.cost = 0.003
+        return iter(chunks)
+
+    class CostStream:
+        def __init__(self, chunks):
+            self.chunks = chunks
+
+        def __iter__(self):
+            return self.chunks
+
+        def close(self):
+            pass
+
+    client.chat.completions.create = lambda **kwargs: CostStream(with_cost(**kwargs))
+    result = agent.run_agent("Question?", client=client)
+    assert result.model_cost_usd == 0.003
+
+    missing = agent.run_agent("Question?", client=FakeClient([FakeMessage(content="Done.")]))
+    assert missing.model_cost_usd is None
+
+
 def test_agent_returns_validated_chart_data():
     chart = {
         "type": "line",

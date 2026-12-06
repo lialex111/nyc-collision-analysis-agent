@@ -93,3 +93,14 @@ Source records may contain missing or inconsistent values. The person data
 used here contains identifiers and crash date/time, but no demographics or
 person-level injury details. Answers reflect the fields and snapshot available
 to the agent, not every detail in the original records.
+
+## Graded evaluation tasks
+
+Run the 40-question evaluation against the configured snapshot:
+
+```powershell
+python -m src.evaluation
+```
+
+Results are saved in `results/`. The evaluation makes live OpenRouter and
+possibly E2B calls, which may incur charges.

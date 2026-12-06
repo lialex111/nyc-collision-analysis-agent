@@ -1,0 +1,47 @@
+{
+  "dataset": "NYC Motor Vehicle Collisions, January 2025 CI fixture",
+  "snapshot_date": "2026-12-05",
+  "latest_crash_date": "2025-01-31",
+  "date_window": {
+    "start_inclusive": "2025-01-01",
+    "end_exclusive": "2025-02-01"
+  },
+  "answer_format": "gold_answer matches the run_sql columns/rows result shape. Numeric values use absolute tolerance; strings must match exactly.",
+  "tasks": [
+    {
+      "id": "total-collisions",
+      "question": "How many collision events are in the frozen snapshot?",
+      "gold_sql": "SELECT COUNT(*) AS collision_count FROM crashes_clean",
+      "gold_answer": {"columns": ["collision_count"], "rows": [[6482]]},
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "total-reported-injuries",
+      "question": "What is the total number of reported person injuries across the collision records? Treat missing injury counts as zero.",
+      "gold_sql": "SELECT COALESCE(SUM(number_of_persons_injured), 0) AS total_reported_injuries FROM crashes_clean",
+      "gold_answer": {"columns": ["total_reported_injuries"], "rows": [[3556]]},
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "missing-borough",
+      "question": "How many collision records have no reported borough?",
+      "gold_sql": "SELECT COUNT(*) AS missing_borough_collisions FROM crashes_clean WHERE borough IS NULL",
+      "gold_answer": {"columns": ["missing_borough_collisions"], "rows": [[1326]]},
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "cyclist-crash-top-factor",
+      "question": "Among vehicle records linked to collisions reporting at least one cyclist injury, which first contributing factor appears most often? Count vehicle records and exclude missing, Does Not Apply, and Unspecified factors.",
+      "gold_sql": "SELECT v.contributing_factor_1, COUNT(*) AS vehicle_records FROM vehicles_clean v JOIN crashes_clean c ON c.collision_id = v.collision_id WHERE COALESCE(c.number_of_cyclist_injured, 0) > 0 AND v.contributing_factor_1 IS NOT NULL GROUP BY v.contributing_factor_1 ORDER BY vehicle_records DESC, v.contributing_factor_1 ASC LIMIT 1",
+      "gold_answer": {"columns": ["contributing_factor_1", "vehicle_records"], "rows": [["Driver Inattention/Distraction", 79]]},
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "peak-collision-hour",
+      "question": "At what local NYC hour do the most collisions occur, and how many collision events occur in that hour?",
+      "gold_sql": "SELECT CAST(date_part('hour', crash_time) AS integer) AS hour_of_day, COUNT(*) AS collision_count FROM crashes_clean GROUP BY hour_of_day ORDER BY collision_count DESC, hour_of_day ASC LIMIT 1",
+      "gold_answer": {"columns": ["hour_of_day", "collision_count"], "rows": [[17, 411]]},
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    }
+  ]
+}

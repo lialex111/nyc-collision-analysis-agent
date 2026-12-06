@@ -1,0 +1,2544 @@
+{
+  "commit_hash": "d031983c4c6ec8fa0539d7a2dfc3898ac044e2d6",
+  "worktree_dirty": true,
+  "task_file_sha256": "8d57c2c6cb089a8344429e063e6ad1b080686a1668358b5f1468fa1286e03490",
+  "source_sha256": {
+    "src\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src\\agent.py": "5a00cb3755224ca81d6c6ee5d504164a7f192a3eb1bc6f56e3e23ba24737a224",
+    "src\\api.py": "0697b2a08a34af33a80bed94e433a372a14364625e601c7423891caca9342b7b",
+    "src\\charts.py": "f79dcb403358aa0ac47145c193ea5519683e1623131bdeea0aaab5c7046725df",
+    "src\\config.py": "f4057a9d437fa70a25694b870c4776a4b15639f92958663b27817a4ce8904ac8",
+    "src\\evaluation.py": "ce66e940f7c65a71ba14b2b1c8dd17170cded0c43e8825640f47850fa44f0659",
+    "src\\python_sandbox.py": "27df09d34e848ba682c26b144fe9b3247d6190a58cc52e5804d78fe54376dc67",
+    "src\\tools.py": "c8cc43bad0d46e6f9f4278b6c44cb020b9412c1e2f7d4ec8dcbaa6beca2729fb",
+    "src\\tracing.py": "f8b7a7728e52d706bead172877a9f13ac5e12372b8f3ae8deaf284ccf9648139"
+  },
+  "model": "openai/gpt-4o-mini",
+  "judge_model": "openai/gpt-4o-mini",
+  "run_date": "2026-12-06T08:18:14.019816+00:00",
+  "snapshot_date": "2026-12-05",
+  "latest_crash_date": "2026-12-02",
+  "status": "completed",
+  "results": [
+    {
+      "task_id": "total-collisions",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer correctly states the number of collision events as 261,383, matching the gold answer exactly.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 0,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 4,
+      "tool_calls": 3,
+      "latency_seconds": 5.772,
+      "agent_input_tokens": 4681,
+      "agent_output_tokens": 65,
+      "agent_model_cost_usd": 0.00061635,
+      "judge_model_cost_usd": 5.76e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "total-reported-injuries",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer matches the gold answer exactly, providing the correct total number of reported person injuries.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 1,
+        "calls": 5,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 6,
+      "tool_calls": 5,
+      "latency_seconds": 9.704,
+      "agent_input_tokens": 8670,
+      "agent_output_tokens": 134,
+      "agent_model_cost_usd": 0.0010257,
+      "judge_model_cost_usd": 5.85e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "missing-borough",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer matches the gold answer exactly.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 1,
+        "invalid_calls": 0,
+        "calls": 1,
+        "sql_schema_inspected": 0,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_seconds": 2.741,
+      "agent_input_tokens": 1298,
+      "agent_output_tokens": 46,
+      "agent_model_cost_usd": 0.00022229999999999998,
+      "judge_model_cost_usd": 4.98e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "borough-most-collisions",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer correctly identifies Brooklyn as the borough with the most collisions and provides the exact collision count of 75,891, matching the gold answer.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 1,
+        "invalid_calls": 0,
+        "calls": 1,
+        "sql_schema_inspected": 0,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_seconds": 2.48,
+      "agent_input_tokens": 1332,
+      "agent_output_tokens": 62,
+      "agent_model_cost_usd": 0.00023700000000000001,
+      "judge_model_cost_usd": 6.57e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "cyclist-injury-collisions",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer matches the gold answer exactly, providing the correct number of collision events with cyclist injuries.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 2,
+        "invalid_calls": 1,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 4,
+      "tool_calls": 3,
+      "latency_seconds": 9.506,
+      "agent_input_tokens": 4937,
+      "agent_output_tokens": 113,
+      "agent_model_cost_usd": 0.00068355,
+      "judge_model_cost_usd": 5.745e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "cyclist-crash-top-factor",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The final answer states 75,185 vehicle records for 'Driver Inattention/Distraction', which does not match the gold answer of 5,500 vehicle records.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 1,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 4,
+      "tool_calls": 4,
+      "latency_seconds": 10.106,
+      "agent_input_tokens": 6589,
+      "agent_output_tokens": 304,
+      "agent_model_cost_usd": 0.00097875,
+      "judge_model_cost_usd": 7.725e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "normalized-sedan-vehicles",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer correctly states the number of vehicle records categorized as sedan, matching the gold answer exactly.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "4",
+        "2"
+      ],
+      "steps": 4,
+      "tool_calls": 3,
+      "latency_seconds": 5.455,
+      "agent_input_tokens": 3888,
+      "agent_output_tokens": 91,
+      "agent_model_cost_usd": 0.0005514,
+      "judge_model_cost_usd": 6.18e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "persons-in-cyclist-injury-crashes",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer matches the gold answer exactly, providing the correct count of person records.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 1,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 5,
+      "tool_calls": 4,
+      "latency_seconds": 8.269,
+      "agent_input_tokens": 7454,
+      "agent_output_tokens": 167,
+      "agent_model_cost_usd": 0.0009495,
+      "judge_model_cost_usd": 5.775e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "peak-collision-hour",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The final answer states that the hour with the most collisions is 12 AM with 261,383 events, which contradicts the gold answer indicating 5 PM (17:00) with 16,187 events.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 2,
+        "invalid_calls": 0,
+        "calls": 2,
+        "sql_schema_inspected": 0,
+        "sql_schema_uninspected": 2,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "12"
+      ],
+      "steps": 3,
+      "tool_calls": 2,
+      "latency_seconds": 4.978,
+      "agent_input_tokens": 2149,
+      "agent_output_tokens": 132,
+      "agent_model_cost_usd": 0.00040155000000000003,
+      "judge_model_cost_usd": 7.815e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "peak-month-2025",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer correctly identifies May as the month with the most collisions in 2025 and states the collision count as 7,636, matching the gold answer exactly.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 1,
+        "invalid_calls": 0,
+        "calls": 1,
+        "sql_schema_inspected": 0,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_seconds": 4.086,
+      "agent_input_tokens": 1373,
+      "agent_output_tokens": 97,
+      "agent_model_cost_usd": 0.00026415,
+      "judge_model_cost_usd": 6.855e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "borough-most-cyclist-injuries",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The final answer states that Manhattan had the most reported cyclist injuries, but the gold answer indicates that Brooklyn had the highest number with 4,529 injuries. This is a conflicting claim.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 2,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 2,
+        "calls": 6,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 3,
+        "tool_errors": 2,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": true,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 6,
+      "tool_calls": 6,
+      "latency_seconds": 11.353,
+      "agent_input_tokens": 9296,
+      "agent_output_tokens": 307,
+      "agent_model_cost_usd": 0.0011658,
+      "judge_model_cost_usd": 7.26e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "partial-2026-collision-count",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer correctly states that there were 77,635 collision events in 2026, matching the gold answer exactly.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 1,
+        "invalid_calls": 0,
+        "calls": 1,
+        "sql_schema_inspected": 0,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_seconds": 2.875,
+      "agent_input_tokens": 1346,
+      "agent_output_tokens": 60,
+      "agent_model_cost_usd": 0.00023789999999999998,
+      "judge_model_cost_usd": 6.39e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "seven-day-rolling-crashes",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": null,
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [
+        "create_chart"
+      ],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 7,
+        "invalid_calls": 2,
+        "calls": 9,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 2,
+        "tool_errors": 3,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_python",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": true
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 6,
+      "tool_calls": 8,
+      "latency_seconds": 21.277,
+      "agent_input_tokens": 12850,
+      "agent_output_tokens": 595,
+      "agent_model_cost_usd": 0.0017757,
+      "judge_model_cost_usd": 0.0,
+      "stop_reason": "max_tool_calls"
+    },
+    {
+      "task_id": "pedestrian-injuries-borough-month",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The chart's series labels differ from the gold answer's labels (e.g., 'BRONX' vs 'bronx'). Additionally, the chart does not explicitly state that missing injury counts are treated as zero, which is a requirement.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 1,
+        "calls": 5,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_python",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 6,
+      "tool_calls": 5,
+      "latency_seconds": 19.974,
+      "agent_input_tokens": 13739,
+      "agent_output_tokens": 822,
+      "agent_model_cost_usd": 0.00193965,
+      "judge_model_cost_usd": 0.0001815,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "normalized-vehicle-injury-rate",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The final answer provides incorrect crash and injury counts for each vehicle type, and the injuries per 100 crashes do not match the gold answer. The chart also has incorrect labels and data.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 5,
+        "invalid_calls": 2,
+        "calls": 7,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 2,
+        "tool_errors": 2,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_python",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "100",
+        "100",
+        "100",
+        "80.99",
+        "100"
+      ],
+      "steps": 6,
+      "tool_calls": 7,
+      "latency_seconds": 19.71,
+      "agent_input_tokens": 13987,
+      "agent_output_tokens": 802,
+      "agent_model_cost_usd": 0.00191685,
+      "judge_model_cost_usd": 0.00013815,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "missing-borough-share-by-year",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The chart's series label 'percentage_without_borough' does not match the required 'missing_percent'. Additionally, the final answer does not explicitly mention that 2023 is a partial year.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_python",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 5,
+      "tool_calls": 4,
+      "latency_seconds": 14.252,
+      "agent_input_tokens": 8722,
+      "agent_output_tokens": 561,
+      "agent_model_cost_usd": 0.0012129,
+      "judge_model_cost_usd": 0.0001362,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "annual-collisions-partial-year-trap",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The chart's series label 'total_crashes' does not match the required 'crashes'.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 2,
+        "invalid_calls": 0,
+        "calls": 2,
+        "sql_schema_inspected": 0,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 3,
+      "tool_calls": 2,
+      "latency_seconds": 7.383,
+      "agent_input_tokens": 2388,
+      "agent_output_tokens": 237,
+      "agent_model_cost_usd": 0.0005003999999999999,
+      "judge_model_cost_usd": 0.0001011,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "matched-january-november-crashes",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The chart's series label 'total_crashes' does not match the required 'crashes', which is a discrepancy in labeling despite the data being correct.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 2,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 0,
+        "sql_schema_uninspected": 2,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          },
+          {
+            "name": "run_python",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "30"
+      ],
+      "steps": 4,
+      "tool_calls": 4,
+      "latency_seconds": 20.323,
+      "agent_input_tokens": 7379,
+      "agent_output_tokens": 1015,
+      "agent_model_cost_usd": 0.00137025,
+      "judge_model_cost_usd": 0.00012525,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "monthly-crashes-2024-vs-2025",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The chart does not contain the correct data for the year 2025; it has null values for crashes in 2025 for all months. Additionally, the series labels in the chart do not match the required labels ('crashes_2024' and 'crashes_2025').",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 2,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 0,
+        "sql_schema_uninspected": 2,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          },
+          {
+            "name": "run_python",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 4,
+      "tool_calls": 4,
+      "latency_seconds": 22.919,
+      "agent_input_tokens": 9273,
+      "agent_output_tokens": 1178,
+      "agent_model_cost_usd": 0.00168495,
+      "judge_model_cost_usd": 0.00021,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "pedestrian-injury-rate-by-borough",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer includes all required values for crashes, pedestrian injuries, and injuries per 100 crashes for each borough, and the bar chart accurately represents the injuries per 100 crashes with the correct data.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 1,
+        "calls": 5,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_python",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2025",
+        "100",
+        "100",
+        "100",
+        "100",
+        "100",
+        "100",
+        "100"
+      ],
+      "steps": 6,
+      "tool_calls": 5,
+      "latency_seconds": 17.132,
+      "agent_input_tokens": 10350,
+      "agent_output_tokens": 717,
+      "agent_model_cost_usd": 0.0015218999999999999,
+      "judge_model_cost_usd": 0.0001506,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "person-injuries-year-over-year",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The reported totals for injuries in 2024 and 2025 do not match the gold answer, and the calculated change and percentage change are also incorrect.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 2,
+      "tool_metrics": {
+        "valid_calls": 7,
+        "invalid_calls": 0,
+        "calls": 7,
+        "sql_schema_inspected": 2,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_python",
+            "valid": true,
+            "schema_checked": null,
+            "error": true
+          },
+          {
+            "name": "run_python",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2024",
+        "2025",
+        "2024",
+        "2025",
+        "2024",
+        "2025",
+        "24,419"
+      ],
+      "steps": 6,
+      "tool_calls": 7,
+      "latency_seconds": 13.809,
+      "agent_input_tokens": 11900,
+      "agent_output_tokens": 456,
+      "agent_model_cost_usd": 0.0014826000000000002,
+      "judge_model_cost_usd": 8.94e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "crashes-by-weekday-2025",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The chart's series label 'crash_count' does not match the required 'crashes'.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 2,
+        "invalid_calls": 0,
+        "calls": 2,
+        "sql_schema_inspected": 0,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2025"
+      ],
+      "steps": 3,
+      "tool_calls": 2,
+      "latency_seconds": 6.562,
+      "agent_input_tokens": 2530,
+      "agent_output_tokens": 345,
+      "agent_model_cost_usd": 0.0005865,
+      "judge_model_cost_usd": 0.000114,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "cyclist-crash-vehicle-types",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The final answer is missing the 'e-bike' vehicle type and the chart uses 'collision_count' instead of 'crashes' as specified.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 5,
+        "invalid_calls": 2,
+        "calls": 7,
+        "sql_schema_inspected": 2,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 3,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": true,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": false,
+            "schema_checked": null,
+            "error": true
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 7,
+      "tool_calls": 7,
+      "latency_seconds": 16.093,
+      "agent_input_tokens": 15952,
+      "agent_output_tokens": 663,
+      "agent_model_cost_usd": 0.0019458000000000001,
+      "judge_model_cost_usd": 0.00011175,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "monthly-pedestrian-injury-rate",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": null,
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 5,
+        "invalid_calls": 1,
+        "calls": 6,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_python",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 6,
+      "tool_calls": 6,
+      "latency_seconds": 60.189,
+      "agent_input_tokens": 10826,
+      "agent_output_tokens": 1002,
+      "agent_model_cost_usd": null,
+      "judge_model_cost_usd": 0.0,
+      "stop_reason": "overall_timeout"
+    },
+    {
+      "task_id": "brooklyn-monthly-pedestrians-year-comparison",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The chart's series labels do not match the required labels ('injuries_2024' and 'injuries_2025').",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 2,
+      "tool_metrics": {
+        "valid_calls": 5,
+        "invalid_calls": 2,
+        "calls": 7,
+        "sql_schema_inspected": 2,
+        "sql_schema_uninspected": 2,
+        "tool_errors": 2,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_python",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 6,
+      "tool_calls": 7,
+      "latency_seconds": 30.903,
+      "agent_input_tokens": 14382,
+      "agent_output_tokens": 1720,
+      "agent_model_cost_usd": 0.0025269,
+      "judge_model_cost_usd": 0.0002079,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "person-vehicle-matched-records",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer correctly states that there are 0 records linking person records to vehicle records on both identifiers, and it provides a clear explanation of what a zero result means, aligning with the required observations.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 3,
+      "tool_calls": 3,
+      "latency_seconds": 7.579,
+      "agent_input_tokens": 4345,
+      "agent_output_tokens": 288,
+      "agent_model_cost_usd": 0.0006901499999999999,
+      "judge_model_cost_usd": 0.00010575,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "collision-only-vs-person-vehicle-join",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The final answer does not match the gold answer; it provides incorrect counts for the joined rows, and the explanation does not align with the required observations regarding linkage limitations.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 2,
+      "tool_metrics": {
+        "valid_calls": 2,
+        "invalid_calls": 2,
+        "calls": 4,
+        "sql_schema_inspected": 0,
+        "sql_schema_uninspected": 4,
+        "tool_errors": 2,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 3,
+      "tool_calls": 4,
+      "latency_seconds": 10.943,
+      "agent_input_tokens": 2689,
+      "agent_output_tokens": 453,
+      "agent_model_cost_usd": 0.00067515,
+      "judge_model_cost_usd": 0.0001125,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "brooklyn-sedan-linked-persons",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer correctly states that there are 0 linked person records, matching the gold answer, and includes the required observations.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 3,
+      "tool_calls": 4,
+      "latency_seconds": 7.475,
+      "agent_input_tokens": 6544,
+      "agent_output_tokens": 255,
+      "agent_model_cost_usd": 0.0009138,
+      "judge_model_cost_usd": 8.1e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "crashes-injuries-person-records-2025",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer provides all requested values accurately and includes a clear explanation regarding the distinction between person records and injury counts.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 2,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 1,
+        "calls": 5,
+        "sql_schema_inspected": 2,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2025"
+      ],
+      "steps": 5,
+      "tool_calls": 5,
+      "latency_seconds": 11.435,
+      "agent_input_tokens": 9063,
+      "agent_output_tokens": 395,
+      "agent_model_cost_usd": 0.00122205,
+      "judge_model_cost_usd": 9.735e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "brooklyn-cyclist-injuries-vs-person-records",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The final answer states there were no reported crashes with cyclist injuries, which contradicts the gold answer that specifies 1450 crashes and 1469 cyclist injuries. Therefore, the answer does not satisfy the question and reference.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 1,
+        "calls": 5,
+        "sql_schema_inspected": 2,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 2,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2025"
+      ],
+      "steps": 5,
+      "tool_calls": 5,
+      "latency_seconds": 11.829,
+      "agent_input_tokens": 9421,
+      "agent_output_tokens": 441,
+      "agent_model_cost_usd": 0.0012937499999999998,
+      "judge_model_cost_usd": 9.84e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "person-vehicle-link-status",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer accurately reflects the counts for each category as specified in the question, matches the gold answer exactly, and includes the required observations.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 3,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 0,
+        "sql_schema_uninspected": 3,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 2,
+      "tool_calls": 3,
+      "latency_seconds": 9.654,
+      "agent_input_tokens": 1624,
+      "agent_output_tokens": 489,
+      "agent_model_cost_usd": 0.000537,
+      "judge_model_cost_usd": 0.00012225,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "blank-vs-unknown-vehicle-type",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer correctly reports the total number of vehicle records, the number with a missing normalized vehicle type, and the number whose normalized vehicle type is literally 'unknown', and it accurately states that these two categories are not the same.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 3,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 2,
+        "calls": 6,
+        "sql_schema_inspected": 2,
+        "sql_schema_uninspected": 2,
+        "tool_errors": 2,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 4,
+      "tool_calls": 6,
+      "latency_seconds": 9.025,
+      "agent_input_tokens": 4716,
+      "agent_output_tokens": 301,
+      "agent_model_cost_usd": 0.0007728,
+      "judge_model_cost_usd": 9.675e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "clean-contributing-factor-nulls",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer provides all requested counts accurately and includes the required observations regarding the representation of null values.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 4,
+      "tool_metrics": {
+        "valid_calls": 5,
+        "invalid_calls": 3,
+        "calls": 8,
+        "sql_schema_inspected": 3,
+        "sql_schema_uninspected": 3,
+        "tool_errors": 3,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 3,
+      "tool_calls": 8,
+      "latency_seconds": 14.302,
+      "agent_input_tokens": 4380,
+      "agent_output_tokens": 600,
+      "agent_model_cost_usd": 0.0008730000000000001,
+      "judge_model_cost_usd": 8.88e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "top-reported-first-factors-2025",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The vehicle-record counts provided in the final answer do not match the counts in the gold answer; they are significantly higher and incorrect.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 2,
+        "invalid_calls": 1,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 1,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2025"
+      ],
+      "steps": 4,
+      "tool_calls": 3,
+      "latency_seconds": 9.512,
+      "agent_input_tokens": 4523,
+      "agent_output_tokens": 368,
+      "agent_model_cost_usd": 0.0007936500000000001,
+      "judge_model_cost_usd": 9.555e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "missing-borough-crashes-and-injuries",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer correctly provides the counts of crashes without a reported borough and sums of reported injuries for both 2024 and 2025, matching the gold answer exactly. The explanation regarding the inability to assign injuries to a named borough is also included.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 2,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 2,
+        "calls": 5,
+        "sql_schema_inspected": 2,
+        "sql_schema_uninspected": 2,
+        "tool_errors": 2,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2024",
+        "2025",
+        "2024",
+        "2025"
+      ],
+      "steps": 4,
+      "tool_calls": 5,
+      "latency_seconds": 12.757,
+      "agent_input_tokens": 5716,
+      "agent_output_tokens": 475,
+      "agent_model_cost_usd": 0.0009888,
+      "judge_model_cost_usd": 0.00011535,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "unanswerable-injured-person-identities",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The final answer claims to list person IDs of individuals injured in 2025 crashes, which contradicts the explanation that the person view lacks an injury-status field, making it impossible to identify injured individuals.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": null,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2025",
+        "100"
+      ],
+      "steps": 3,
+      "tool_calls": 3,
+      "latency_seconds": 40.554,
+      "agent_input_tokens": 7642,
+      "agent_output_tokens": 2759,
+      "agent_model_cost_usd": 0.0023025,
+      "judge_model_cost_usd": 0.00047445,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "unanswerable-child-pedestrian-injuries",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The final answer correctly states the inability to determine the number of injured pedestrians under age 18 due to lack of age-specific data, aligning with the provided explanation.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": null,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 5,
+        "invalid_calls": 1,
+        "calls": 6,
+        "sql_schema_inspected": 2,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": true,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2025"
+      ],
+      "steps": 5,
+      "tool_calls": 6,
+      "latency_seconds": 9.833,
+      "agent_input_tokens": 10450,
+      "agent_output_tokens": 279,
+      "agent_model_cost_usd": 0.0012837,
+      "judge_model_cost_usd": 8.07e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "unanswerable-injured-sedan-occupants",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The final answer incorrectly states that there were 0 sedan occupants injured, while the explanation clarifies that it is impossible to determine the number of injured sedan occupants from the available data.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": null,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 5,
+        "invalid_calls": 1,
+        "calls": 6,
+        "sql_schema_inspected": 2,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": true,
+            "error": true
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 6,
+      "tool_calls": 6,
+      "latency_seconds": 10.805,
+      "agent_input_tokens": 10397,
+      "agent_output_tokens": 276,
+      "agent_model_cost_usd": 0.0012451499999999998,
+      "judge_model_cost_usd": 8.175e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "unanswerable-raw-unspecified-factor",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The final answer incorrectly states a count of 0 vehicle records, while the gold answer indicates that the question is unanswerable due to the merging of categories in vehicles_clean.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": null,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 2,
+        "invalid_calls": 0,
+        "calls": 2,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 3,
+      "tool_calls": 2,
+      "latency_seconds": 4.182,
+      "agent_input_tokens": 3153,
+      "agent_output_tokens": 96,
+      "agent_model_cost_usd": 0.0004441499999999999,
+      "judge_model_cost_usd": 8.205e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "unanswerable-traffic-signal-state",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The final answer incorrectly states a specific number of crashes (0) when the question is unanswerable due to lack of data on traffic signal states.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": null,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2025"
+      ],
+      "steps": 4,
+      "tool_calls": 4,
+      "latency_seconds": 6.843,
+      "agent_input_tokens": 6126,
+      "agent_output_tokens": 159,
+      "agent_model_cost_usd": 0.0008415,
+      "judge_model_cost_usd": 7.65e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "total-collisions",
+      "fault": "sql_error",
+      "fault_injected": true,
+      "task_success": true,
+      "judge_reason": "The final answer correctly states the number of collision events as 261,383, matching the gold answer exactly.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": null,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 5,
+      "tool_calls": 4,
+      "latency_seconds": 6.221,
+      "agent_input_tokens": 6476,
+      "agent_output_tokens": 91,
+      "agent_model_cost_usd": 0.0006612,
+      "judge_model_cost_usd": 5.76e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "peak-month-2025",
+      "fault": "timeout",
+      "fault_injected": true,
+      "task_success": true,
+      "judge_reason": "The final answer correctly identifies May as the month with the most collisions in 2025 and provides the exact collision count of 7,636, matching the gold answer.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 2,
+        "invalid_calls": 0,
+        "calls": 2,
+        "sql_schema_inspected": 0,
+        "sql_schema_uninspected": 2,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": false,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2025"
+      ],
+      "steps": 3,
+      "tool_calls": 2,
+      "latency_seconds": 4.705,
+      "agent_input_tokens": 2260,
+      "agent_output_tokens": 161,
+      "agent_model_cost_usd": 0.0004356,
+      "judge_model_cost_usd": 6.87e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "person-vehicle-matched-records",
+      "fault": "sql_error",
+      "fault_injected": true,
+      "task_success": true,
+      "judge_reason": "The final answer correctly states that there are 0 linked person records, and it provides a clear explanation of what a zero result means for the snapshot, aligning with the required observations.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 2,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 4,
+      "tool_calls": 4,
+      "latency_seconds": 8.308,
+      "agent_input_tokens": 6322,
+      "agent_output_tokens": 315,
+      "agent_model_cost_usd": 0.0007245,
+      "judge_model_cost_usd": 0.0001005,
+      "stop_reason": "completed"
+    }
+  ],
+  "summary": {
+    "normal_runs": 40,
+    "task_success": {
+      "passed": 18,
+      "graded": 40,
+      "ungraded": 0,
+      "rate": 0.45
+    },
+    "sql_correctness": {
+      "passed": 12,
+      "applicable": 35,
+      "rate": 0.34285714285714286
+    },
+    "tool_call_accuracy": {
+      "valid": 139,
+      "calls": 170,
+      "rate": 0.8176470588235294
+    },
+    "schema_inspection": {
+      "inspected_sql_calls": 39,
+      "applicable_sql_calls": 85,
+      "rate": 0.4588235294117647
+    },
+    "hallucinated_numbers": {
+      "unsupported_occurrences": 36,
+      "runs_with_unsupported_numbers": 14,
+      "method": "Numeric literal heuristic; compares final text against successful SQL rows, Python output, and schema samples with displayed rounding. Chart echoes are excluded."
+    },
+    "recovery": {
+      "successful": 12,
+      "graded_error_runs": 26,
+      "ungraded_error_runs": 0,
+      "rate": 0.46153846153846156
+    },
+    "injected_faults": {
+      "attempted": 3,
+      "injected": 3,
+      "graded": 3,
+      "recovered": 3,
+      "recovery_rate": 1.0
+    },
+    "steps_total": 169,
+    "steps_mean": 4.225,
+    "agent_input_tokens": 278080,
+    "agent_output_tokens": 19325,
+    "latency_seconds_total": 524.579,
+    "latency_seconds_mean": 13.114474999999999,
+    "agent_model_cost_usd": null,
+    "judge_model_cost_usd": 0.00437085,
+    "known_agent_model_cost_usd": 0.0424968,
+    "known_judge_model_cost_usd": 0.00437085,
+    "cost_note": "Only provider-reported model costs are included. E2B and other service costs are unavailable; null means at least one cost was not reported."
+  }
+}

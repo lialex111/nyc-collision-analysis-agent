@@ -66,6 +66,7 @@ class AgentResult:
     input_tokens: int = 0
     output_tokens: int = 0
     chart_data: ChartData | None = None
+    model_cost_usd: float | None = None
 
 
 class AgentGraphState(TypedDict):
@@ -77,6 +78,8 @@ class AgentGraphState(TypedDict):
     tool_calls: int
     input_tokens: int
     output_tokens: int
+    model_cost_usd: float
+    cost_complete: bool
     final_answer: str | None
     stop_reason: str
     pending_tool_calls: list[dict[str, Any]]
@@ -194,7 +197,7 @@ def _stream_model(
     deadline: float,
     emit: Callable[[dict[str, Any]], None],
     turn: int,
-) -> tuple[dict[str, Any], tuple[int, int] | None]:
+) -> tuple[dict[str, Any], tuple[int, int, float | None] | None]:
     emitted_text = False
     for retry in range(MAX_RETRIES + 1):
         remaining = deadline - time.monotonic()
@@ -214,14 +217,23 @@ def _stream_model(
             )
             text_parts: list[str] = []
             calls: dict[int, dict[str, Any]] = {}
-            token_usage: tuple[int, int] | None = None
+            token_usage: tuple[int, int, float | None] | None = None
             finish_reason = None
             for chunk in stream:
                 if time.monotonic() >= deadline:
                     raise TimeoutError("Agent deadline exceeded.")
                 usage = getattr(chunk, "usage", None)
                 if usage is not None:
-                    token_usage = (usage.prompt_tokens, usage.completion_tokens)
+                    reported_cost = getattr(usage, "cost", None)
+                    cost = (
+                        float(reported_cost)
+                        if isinstance(reported_cost, (int, float))
+                        and not isinstance(reported_cost, bool)
+                        and math.isfinite(reported_cost)
+                        and reported_cost >= 0
+                        else None
+                    )
+                    token_usage = (usage.prompt_tokens, usage.completion_tokens, cost)
                 if not chunk.choices:
                     continue
                 choice = chunk.choices[0]
@@ -297,6 +309,8 @@ def _prepare_run(
         "tool_calls": 0,
         "input_tokens": 0,
         "output_tokens": 0,
+        "model_cost_usd": 0.0,
+        "cost_complete": True,
         "final_answer": None,
         "stop_reason": "",
         "pending_tool_calls": [],
@@ -357,6 +371,9 @@ def stream_agent(
                     "tool_calls": state["tool_calls"],
                     "input_tokens": state["input_tokens"],
                     "output_tokens": state["output_tokens"],
+                    "model_cost_usd": (
+                        state["model_cost_usd"] if state["cost_complete"] else None
+                    ),
                 })
     yield {"type": "citations", "citations": state["citations"]}
     yield {
@@ -377,6 +394,9 @@ def stream_agent(
         input_tokens=state["input_tokens"],
         output_tokens=state["output_tokens"],
         chart_data=state["chart_data"],
+        model_cost_usd=(
+            state["model_cost_usd"] if state["cost_complete"] else None
+        ),
     )
 
 
@@ -395,14 +415,20 @@ def build_agent_graph(
             with llm_generation(selected_model) as generation:
                 input_tokens = state["input_tokens"]
                 output_tokens = state["output_tokens"]
+                model_cost_usd = state["model_cost_usd"]
+                cost_complete = state["cost_complete"]
                 assistant_message, token_usage = _stream_model(
                     model_client, selected_model, state["messages"],
                     state["deadline"], emit, state["steps"] + 1,
                 )
                 if token_usage is not None:
-                    prompt_tokens, completion_tokens = token_usage
+                    prompt_tokens, completion_tokens, reported_cost = token_usage
                     input_tokens += prompt_tokens
                     output_tokens += completion_tokens
+                    if reported_cost is None:
+                        cost_complete = False
+                    else:
+                        model_cost_usd += reported_cost
                     if generation is not None:
                         generation.update(
                             usage_details={
@@ -411,8 +437,14 @@ def build_agent_graph(
                             },
                             output={"status": "completed"},
                         )
+                else:
+                    cost_complete = False
         except TimeoutError:
-            return {"steps": state["steps"] + 1, "stop_reason": "overall_timeout"}
+            return {
+                "steps": state["steps"] + 1,
+                "stop_reason": "overall_timeout",
+                "cost_complete": False,
+            }
 
         calls = assistant_message.get("tool_calls", [])
         return {
@@ -420,6 +452,8 @@ def build_agent_graph(
             "steps": state["steps"] + 1,
             "input_tokens": input_tokens,
             "output_tokens": output_tokens,
+            "model_cost_usd": model_cost_usd,
+            "cost_complete": cost_complete,
             "pending_tool_calls": calls,
             "tool_call_index": 0,
             "final_answer": None if calls else assistant_message.get("content"),
