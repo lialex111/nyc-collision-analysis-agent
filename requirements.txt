@@ -1,3 +1,6 @@
+e2b-code-interpreter>=2.11,<3
+langgraph>=1.0,<2
+langsmith>=0.14.9,<1
 openai>=1.68.0
 langfuse>=4.7.0
 psycopg[binary]>=3.2,<4

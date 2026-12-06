@@ -1,19 +1,18 @@
-import os
 from dataclasses import dataclass
 from datetime import date, datetime, time
 from decimal import Decimal
-from pathlib import Path
 from typing import Any, Callable
 from uuid import UUID
 
 import psycopg
-from dotenv import dotenv_values
 from pglast import ast, parse_sql
 from pglast.stream import RawStream
 from pglast.visitors import Visitor
 from psycopg import sql
 
-ROOT = Path(__file__).resolve().parent.parent
+from src.config import get_setting
+from src.python_sandbox import SandboxRun
+
 READER_ROLE = "nyc_agent_reader"
 MAX_ROWS = 100
 SAMPLE_ROWS = 3
@@ -26,9 +25,7 @@ SAFE_FUNCTIONS = {
 
 
 def _connect() -> psycopg.Connection:
-    url = os.environ.get("DATABASE_READONLY_URL") or dotenv_values(ROOT / ".env").get(
-        "DATABASE_READONLY_URL"
-    )
+    url = get_setting("DATABASE_READONLY_URL")
     if not url:
         raise RuntimeError("DATABASE_READONLY_URL is not configured.")
     conn = psycopg.connect(url, connect_timeout=10)
@@ -239,6 +236,27 @@ TOOL_REGISTRY = {
             "additionalProperties": False,
         },
         handler=run_sql,
+    ),
+    "run_python": ToolSpec(
+        name="run_python",
+        description=(
+            "Analyze the most recent run_sql result in an isolated Python sandbox. "
+            "Read the CSV at /tmp/query_results.csv with pandas or csv. "
+            "Internet access is disabled; stdout and results are capped."
+        ),
+        parameters={
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20_000,
+                }
+            },
+            "required": ["code"],
+            "additionalProperties": False,
+        },
+        handler=SandboxRun.run,
     ),
 }
 TOOLS = [spec.openai_definition() for spec in TOOL_REGISTRY.values()]

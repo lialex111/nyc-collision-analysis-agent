@@ -1,12 +1,10 @@
-import os
 from collections.abc import Iterator
 from contextlib import contextmanager
 from functools import lru_cache
 
-from dotenv import dotenv_values
 from langfuse import Langfuse
 
-from src.tools import ROOT
+from src.config import get_setting
 
 
 @lru_cache(maxsize=1)
@@ -19,15 +17,8 @@ def _create_client(public_key: str, secret_key: str, base_url: str) -> Langfuse:
 
 
 def get_langfuse() -> Langfuse | None:
-    settings = dotenv_values(ROOT / ".env")
-    public_key = os.environ.get("LANGFUSE_PUBLIC_KEY") or settings.get(
-        "LANGFUSE_PUBLIC_KEY", ""
-    )
-    secret_key = os.environ.get("LANGFUSE_SECRET_KEY") or settings.get(
-        "LANGFUSE_SECRET_KEY", ""
-    )
-    public_key = public_key.strip()
-    secret_key = secret_key.strip()
+    public_key = get_setting("LANGFUSE_PUBLIC_KEY").strip()
+    secret_key = get_setting("LANGFUSE_SECRET_KEY").strip()
     if not public_key and not secret_key:
         return None
     if not public_key or not secret_key:
@@ -37,9 +28,7 @@ def get_langfuse() -> Langfuse | None:
     return _create_client(
         public_key,
         secret_key,
-        os.environ.get("LANGFUSE_BASE_URL")
-        or settings.get("LANGFUSE_BASE_URL")
-        or "https://cloud.langfuse.com",
+        get_setting("LANGFUSE_BASE_URL", "https://cloud.langfuse.com"),
     )
 
 
