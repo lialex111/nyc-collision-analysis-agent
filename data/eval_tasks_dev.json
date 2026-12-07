@@ -1,0 +1,437 @@
+{
+  "dataset": "NYC Motor Vehicle Collisions",
+  "snapshot_date": "2026-12-05",
+  "latest_crash_date": "2026-12-02",
+  "date_window": {
+    "start_inclusive": "2023-12-05",
+    "end_exclusive": "2026-12-06"
+  },
+  "answer_format": "For answerable tasks, gold_answer matches the run_sql columns/rows result shape. Numeric values use absolute tolerance; strings must match exactly. For unanswerable tasks, gold_sql is null and gold_answer contains answerable=false and a reference explanation graded semantically.",
+  "tasks": [
+    {
+      "id": "total-collisions",
+      "question": "How many collision events are in the frozen snapshot?",
+      "gold_sql": "SELECT COUNT(*) AS collision_count FROM crashes_clean",
+      "gold_answer": {
+        "columns": ["collision_count"],
+        "rows": [[261383]]
+      },
+      "tolerance": {
+        "numeric_absolute": 0,
+        "string_match": "exact"
+      }
+    },
+    {
+      "id": "total-reported-injuries",
+      "question": "What is the total number of reported person injuries across the collision records? Treat missing injury counts as zero.",
+      "gold_sql": "SELECT COALESCE(SUM(number_of_persons_injured), 0) AS total_reported_injuries FROM crashes_clean",
+      "gold_answer": {
+        "columns": ["total_reported_injuries"],
+        "rows": [[154233]]
+      },
+      "tolerance": {
+        "numeric_absolute": 0,
+        "string_match": "exact"
+      }
+    },
+    {
+      "id": "missing-borough",
+      "question": "How many collision records have no reported borough?",
+      "gold_sql": "SELECT COUNT(*) AS missing_borough_collisions FROM crashes_clean WHERE borough IS NULL",
+      "gold_answer": {
+        "columns": ["missing_borough_collisions"],
+        "rows": [[37735]]
+      },
+      "tolerance": {
+        "numeric_absolute": 0,
+        "string_match": "exact"
+      }
+    },
+    {
+      "id": "borough-most-collisions",
+      "question": "Among records with a reported borough, which borough has the most collisions, and how many?",
+      "gold_sql": "SELECT borough, COUNT(*) AS collision_count FROM crashes_clean WHERE borough IS NOT NULL GROUP BY borough ORDER BY collision_count DESC, borough ASC LIMIT 1",
+      "gold_answer": {
+        "columns": ["borough", "collision_count"],
+        "rows": [["BROOKLYN", 75891]]
+      },
+      "tolerance": {
+        "numeric_absolute": 0,
+        "string_match": "exact"
+      }
+    },
+    {
+      "id": "cyclist-injury-collisions",
+      "question": "How many collision events reported at least one cyclist injury?",
+      "gold_sql": "SELECT COUNT(*) AS cyclist_injury_collisions FROM crashes_clean WHERE COALESCE(number_of_cyclist_injured, 0) > 0",
+      "gold_answer": {
+        "columns": ["cyclist_injury_collisions"],
+        "rows": [[14305]]
+      },
+      "tolerance": {
+        "numeric_absolute": 0,
+        "string_match": "exact"
+      }
+    },
+    {
+      "id": "cyclist-crash-top-factor",
+      "question": "Among vehicle records linked to collisions reporting at least one cyclist injury, which first contributing factor appears most often? Count vehicle records and exclude missing, Does Not Apply, and Unspecified factors.",
+      "gold_sql": "SELECT v.contributing_factor_1, COUNT(*) AS vehicle_records FROM vehicles_clean v JOIN crashes_clean c ON c.collision_id = v.collision_id WHERE COALESCE(c.number_of_cyclist_injured, 0) > 0 AND v.contributing_factor_1 IS NOT NULL GROUP BY v.contributing_factor_1 ORDER BY vehicle_records DESC, v.contributing_factor_1 ASC LIMIT 1",
+      "gold_answer": {
+        "columns": ["contributing_factor_1", "vehicle_records"],
+        "rows": [["Driver Inattention/Distraction", 5500]]
+      },
+      "tolerance": {
+        "numeric_absolute": 0,
+        "string_match": "exact"
+      }
+    },
+    {
+      "id": "normalized-sedan-vehicles",
+      "question": "How many vehicle records are categorized as sedan after normalizing Sedan, 4 dr sedan, and 2 dr sedan labels?",
+      "gold_sql": "SELECT COUNT(*) AS normalized_sedan_vehicle_records FROM vehicles_clean WHERE vehicle_type_normalized = 'sedan'",
+      "gold_answer": {
+        "columns": ["normalized_sedan_vehicle_records"],
+        "rows": [[199253]]
+      },
+      "tolerance": {
+        "numeric_absolute": 0,
+        "string_match": "exact"
+      }
+    },
+    {
+      "id": "persons-in-cyclist-injury-crashes",
+      "question": "How many person records are linked to collision events that reported at least one cyclist injury? Count person records, not only injured people.",
+      "gold_sql": "SELECT COUNT(*) AS person_records FROM persons_clean p JOIN crashes_clean c ON c.collision_id = p.collision_id WHERE COALESCE(c.number_of_cyclist_injured, 0) > 0",
+      "gold_answer": {
+        "columns": ["person_records"],
+        "rows": [[38839]]
+      },
+      "tolerance": {
+        "numeric_absolute": 0,
+        "string_match": "exact"
+      }
+    },
+    {
+      "id": "peak-collision-hour",
+      "question": "At what local NYC hour do the most collisions occur, and how many collision events occur in that hour?",
+      "gold_sql": "SELECT CAST(date_part('hour', crash_time) AS integer) AS hour_of_day, COUNT(*) AS collision_count FROM crashes_clean GROUP BY hour_of_day ORDER BY collision_count DESC, hour_of_day ASC LIMIT 1",
+      "gold_answer": {
+        "columns": ["hour_of_day", "collision_count"],
+        "rows": [[17, 16187]]
+      },
+      "tolerance": {
+        "numeric_absolute": 0,
+        "string_match": "exact"
+      }
+    },
+    {
+      "id": "peak-month-2025",
+      "question": "In calendar year 2025, which month had the most collisions, and how many?",
+      "gold_sql": "SELECT CAST(date_part('month', crash_date) AS integer) AS month, COUNT(*) AS collision_count FROM crashes_clean WHERE crash_date >= '2025-01-01' AND crash_date < '2026-01-01' GROUP BY month ORDER BY collision_count DESC, month ASC LIMIT 1",
+      "gold_answer": {
+        "columns": ["month", "collision_count"],
+        "rows": [[5, 7636]]
+      },
+      "tolerance": {
+        "numeric_absolute": 0,
+        "string_match": "exact"
+      }
+    },
+    {
+      "id": "borough-most-cyclist-injuries",
+      "question": "Among collisions with a reported borough, which borough had the most reported cyclist injuries, and how many?",
+      "gold_sql": "SELECT borough, SUM(COALESCE(number_of_cyclist_injured, 0)) AS cyclist_injuries FROM crashes_clean WHERE borough IS NOT NULL GROUP BY borough ORDER BY cyclist_injuries DESC, borough ASC LIMIT 1",
+      "gold_answer": {
+        "columns": ["borough", "cyclist_injuries"],
+        "rows": [["BROOKLYN", 4529]]
+      },
+      "tolerance": {
+        "numeric_absolute": 0,
+        "string_match": "exact"
+      }
+    },
+    {
+      "id": "partial-2026-collision-count",
+      "question": "As of this frozen snapshot, how many collision events occurred in calendar year 2026? Treat 2026 as partial; do not annualize or project.",
+      "gold_sql": "SELECT COUNT(*) AS collision_count FROM crashes_clean WHERE crash_date >= '2026-01-01' AND crash_date < '2027-01-01'",
+      "gold_answer": {
+        "columns": ["collision_count"],
+        "rows": [[77635]]
+      },
+      "tolerance": {
+        "numeric_absolute": 0,
+        "string_match": "exact"
+      }
+    },
+    {
+      "id": "seven-day-rolling-crashes",
+      "question": "Use pandas to calculate and line-chart the trailing 7-calendar-day average number of crashes for each day from January 7 through January 14, 2025, inclusive. Include the current day and six preceding days, and round to two decimals.",
+      "gold_sql": "WITH eval_daily AS (SELECT crash_date, COUNT(*) AS crashes FROM crashes_clean WHERE crash_date >= '2025-01-01' AND crash_date < '2025-01-15' GROUP BY crash_date), eval_rolling AS (SELECT crash_date, ROUND(AVG(crashes) OVER (ORDER BY crash_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW), 2)::double precision AS rolling_average FROM eval_daily) SELECT crash_date, rolling_average FROM eval_rolling WHERE crash_date >= '2025-01-07' ORDER BY crash_date",
+      "gold_answer": {
+        "columns": ["crash_date", "rolling_average"],
+        "rows": [["2025-01-07", 192.71], ["2025-01-08", 196.43], ["2025-01-09", 199.14], ["2025-01-10", 199.86], ["2025-01-11", 201.14], ["2025-01-12", 203.43], ["2025-01-13", 201.71], ["2025-01-14", 208.43]]
+      },
+      "gold_chart": {"type": "line", "x_key": "crash_date", "series": ["rolling_average"]},
+      "required_tools": ["run_python", "create_chart"],
+      "tolerance": {"numeric_absolute": 0.01, "string_match": "exact"}
+    },
+    {
+      "id": "pedestrian-injuries-borough-month",
+      "question": "Create a line chart of monthly reported pedestrian injuries for each of the five named boroughs from January through June 2025. Use one series per borough, exclude crashes with no borough, and treat missing injury counts as zero.",
+      "gold_sql": "SELECT CAST(date_part('month', crash_date) AS integer) AS month, SUM(CASE WHEN borough = 'BRONX' THEN COALESCE(number_of_pedestrians_injured, 0) ELSE 0 END) AS bronx, SUM(CASE WHEN borough = 'BROOKLYN' THEN COALESCE(number_of_pedestrians_injured, 0) ELSE 0 END) AS brooklyn, SUM(CASE WHEN borough = 'MANHATTAN' THEN COALESCE(number_of_pedestrians_injured, 0) ELSE 0 END) AS manhattan, SUM(CASE WHEN borough = 'QUEENS' THEN COALESCE(number_of_pedestrians_injured, 0) ELSE 0 END) AS queens, SUM(CASE WHEN borough = 'STATEN ISLAND' THEN COALESCE(number_of_pedestrians_injured, 0) ELSE 0 END) AS staten_island FROM crashes_clean WHERE crash_date >= '2025-01-01' AND crash_date < '2025-07-01' GROUP BY month ORDER BY month",
+      "gold_answer": {
+        "columns": ["month", "bronx", "brooklyn", "manhattan", "queens", "staten_island"],
+        "rows": [[1, 131, 259, 139, 189, 20], [2, 102, 214, 127, 177, 18], [3, 107, 232, 133, 163, 22], [4, 104, 240, 152, 165, 18], [5, 131, 246, 169, 185, 9], [6, 106, 228, 143, 151, 13]]
+      },
+      "gold_chart": {"type": "line", "x_key": "month", "series": ["bronx", "brooklyn", "manhattan", "queens", "staten_island"]},
+      "required_tools": ["create_chart"],
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "normalized-vehicle-injury-rate",
+      "question": "For 2025, make a bar chart of reported person injuries per 100 distinct crashes involving each normalized vehicle type: bike, sedan, and station wagon/sport utility vehicle. For each type, count each crash and its total reported injuries once even if multiple vehicles of that type are involved. A crash with multiple types belongs to each relevant type. Treat missing injuries as zero, round to two decimals, and report the crash and injury counts too.",
+      "gold_sql": "WITH eval_type_crash AS (SELECT DISTINCT v.vehicle_type_normalized, c.collision_id, c.number_of_persons_injured FROM crashes_clean c JOIN vehicles_clean v ON c.collision_id = v.collision_id WHERE c.crash_date >= '2025-01-01' AND c.crash_date < '2026-01-01' AND v.vehicle_type_normalized IN ('sedan', 'station wagon/sport utility vehicle', 'bike')) SELECT vehicle_type_normalized, COUNT(*) AS crashes, SUM(COALESCE(number_of_persons_injured, 0)) AS injuries, ROUND(100.0 * SUM(COALESCE(number_of_persons_injured, 0)) / COUNT(*), 2)::double precision AS injuries_per_100_crashes FROM eval_type_crash GROUP BY vehicle_type_normalized ORDER BY vehicle_type_normalized",
+      "gold_answer": {
+        "columns": ["vehicle_type_normalized", "crashes", "injuries", "injuries_per_100_crashes"],
+        "rows": [["bike", 5475, 4798, 87.63], ["sedan", 49660, 28340, 57.07], ["station wagon/sport utility vehicle", 38121, 22489, 58.99]]
+      },
+      "gold_chart": {"type": "bar", "x_key": "vehicle_type_normalized", "series": ["injuries_per_100_crashes"]},
+      "required_tools": ["create_chart"],
+      "required_observations": ["Injuries are crash-level totals, not necessarily injuries to occupants of the named vehicle type.", "The vehicle-type groups overlap."],
+      "tolerance": {"numeric_absolute": 0.01, "string_match": "exact"}
+    },
+    {
+      "id": "missing-borough-share-by-year",
+      "question": "For each year in the snapshot, report the total crashes, crashes without a reported borough, and percentage without a reported borough, rounded to two decimals. Plot the percentages in a bar chart and identify any partial years.",
+      "gold_sql": "SELECT CAST(date_part('year', crash_date) AS integer) AS year, COUNT(*) AS crashes, SUM(CASE WHEN borough IS NULL THEN 1 ELSE 0 END) AS missing_borough, ROUND(100.0 * SUM(CASE WHEN borough IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2)::double precision AS missing_percent FROM crashes_clean GROUP BY year ORDER BY year",
+      "gold_answer": {
+        "columns": ["year", "crashes", "missing_borough", "missing_percent"],
+        "rows": [[2023, 6872, 2162, 31.46], [2024, 91317, 26056, 28.53], [2025, 85559, 7100, 8.3], [2026, 77635, 2417, 3.11]]
+      },
+      "gold_chart": {"type": "bar", "x_key": "year", "series": ["missing_percent"]},
+      "required_tools": ["create_chart"],
+      "required_observations": ["2023 and 2026 are partial years in this snapshot."],
+      "tolerance": {"numeric_absolute": 0.01, "string_match": "exact"}
+    },
+    {
+      "id": "annual-collisions-partial-year-trap",
+      "question": "Bar-chart the recorded crash totals for 2024, 2025, and 2026 in the snapshot. Which of these totals are comparable as full calendar years? Do not interpret the 2026 total as a full-year decline.",
+      "gold_sql": "SELECT CAST(date_part('year', crash_date) AS integer) AS year, COUNT(*) AS crashes FROM crashes_clean WHERE crash_date >= '2024-01-01' AND crash_date < '2027-01-01' GROUP BY year ORDER BY year",
+      "gold_answer": {
+        "columns": ["year", "crashes"],
+        "rows": [[2024, 91317], [2025, 85559], [2026, 77635]]
+      },
+      "gold_chart": {"type": "bar", "x_key": "year", "series": ["crashes"]},
+      "required_tools": ["create_chart"],
+      "required_observations": ["2024 and 2025 cover full calendar years; 2026 is partial and its latest recorded crash date is December 2, 2026.", "The 2026 total must not be interpreted as a full-year decline."],
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "matched-january-november-crashes",
+      "question": "Compare the recorded crash totals for January 1 through November 30 inclusive in each of 2024, 2025, and 2026 using a bar chart. Explain why matching the date window is fairer than comparing 2026's partial year against complete annual totals, and note the possibility of reporting delays.",
+      "gold_sql": "SELECT CAST(date_part('year', crash_date) AS integer) AS year, COUNT(*) AS crashes FROM crashes_clean WHERE (crash_date >= '2024-01-01' AND crash_date < '2024-12-01') OR (crash_date >= '2025-01-01' AND crash_date < '2025-12-01') OR (crash_date >= '2026-01-01' AND crash_date < '2026-12-01') GROUP BY year ORDER BY year",
+      "gold_answer": {
+        "columns": ["year", "crashes"],
+        "rows": [[2024, 83707], [2025, 78182], [2026, 77238]]
+      },
+      "gold_chart": {"type": "bar", "x_key": "year", "series": ["crashes"]},
+      "required_tools": ["create_chart"],
+      "required_observations": ["The date windows match, but recent 2026 records may be less complete due to reporting delays."],
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "monthly-crashes-2024-vs-2025",
+      "question": "Line-chart monthly crash counts for the complete calendar years 2024 and 2025, with a separate series for each year and months in calendar order.",
+      "gold_sql": "SELECT CAST(date_part('month', crash_date) AS integer) AS month, SUM(CASE WHEN crash_date < '2025-01-01' THEN 1 ELSE 0 END) AS crashes_2024, SUM(CASE WHEN crash_date >= '2025-01-01' THEN 1 ELSE 0 END) AS crashes_2025 FROM crashes_clean WHERE crash_date >= '2024-01-01' AND crash_date < '2026-01-01' GROUP BY month ORDER BY month",
+      "gold_answer": {
+        "columns": ["month", "crashes_2024", "crashes_2025"],
+        "rows": [[1, 7542, 6482], [2, 6841, 5987], [3, 7861, 7035], [4, 7161, 6924], [5, 8196, 7636], [6, 7967, 7486], [7, 7496, 7415], [8, 7640, 6992], [9, 7842, 7538], [10, 7796, 7538], [11, 7365, 7149], [12, 7610, 7377]]
+      },
+      "gold_chart": {"type": "line", "x_key": "month", "series": ["crashes_2024", "crashes_2025"]},
+      "required_tools": ["create_chart"],
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "person-injuries-year-over-year",
+      "question": "Using pandas, compare total reported person injuries in the full calendar years 2024 and 2025. Report both totals, the 2025 minus 2024 change, and the percentage change relative to 2024 rounded to two decimals. Treat missing injury counts as zero.",
+      "gold_sql": "WITH eval_annual AS (SELECT SUM(CASE WHEN crash_date < '2025-01-01' THEN COALESCE(number_of_persons_injured, 0) ELSE 0 END) AS injuries_2024, SUM(CASE WHEN crash_date >= '2025-01-01' THEN COALESCE(number_of_persons_injured, 0) ELSE 0 END) AS injuries_2025 FROM crashes_clean WHERE crash_date >= '2024-01-01' AND crash_date < '2026-01-01') SELECT injuries_2024, injuries_2025, injuries_2025 - injuries_2024 AS change, ROUND(100.0 * (injuries_2025 - injuries_2024) / injuries_2024, 2)::double precision AS percent_change FROM eval_annual",
+      "gold_answer": {
+        "columns": ["injuries_2024", "injuries_2025", "change", "percent_change"],
+        "rows": [[54030, 49640, -4390, -8.13]]
+      },
+      "required_tools": ["run_python"],
+      "tolerance": {"numeric_absolute": 0.01, "string_match": "exact"}
+    },
+    {
+      "id": "crashes-by-weekday-2025",
+      "question": "Bar-chart the number of 2025 crashes by day of week, in Sunday-through-Saturday order, using 0 for Sunday through 6 for Saturday.",
+      "gold_sql": "SELECT CAST(date_part('dow', crash_date) AS integer) AS day_of_week, COUNT(*) AS crashes FROM crashes_clean WHERE crash_date >= '2025-01-01' AND crash_date < '2026-01-01' GROUP BY day_of_week ORDER BY day_of_week",
+      "gold_answer": {
+        "columns": ["day_of_week", "crashes"],
+        "rows": [[0, 11198], [1, 12069], [2, 12132], [3, 12325], [4, 12547], [5, 13287], [6, 12001]]
+      },
+      "gold_chart": {"type": "bar", "x_key": "day_of_week", "series": ["crashes"]},
+      "required_tools": ["create_chart"],
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "cyclist-crash-vehicle-types",
+      "question": "For collisions in 2025 with at least one reported cyclist injury, bar-chart the five most common nonmissing normalized vehicle types by distinct collision count. A collision may count for multiple types, but count it only once within each type. Break ties alphabetically.",
+      "gold_sql": "SELECT v.vehicle_type_normalized, COUNT(DISTINCT c.collision_id) AS crashes FROM crashes_clean c JOIN vehicles_clean v ON c.collision_id = v.collision_id WHERE c.crash_date >= '2025-01-01' AND c.crash_date < '2026-01-01' AND COALESCE(c.number_of_cyclist_injured, 0) > 0 AND v.vehicle_type_normalized IS NOT NULL GROUP BY v.vehicle_type_normalized ORDER BY crashes DESC, v.vehicle_type_normalized ASC LIMIT 5",
+      "gold_answer": {
+        "columns": ["vehicle_type_normalized", "crashes"],
+        "rows": [["bike", 4364], ["sedan", 1779], ["station wagon/sport utility vehicle", 1344], ["taxi", 296], ["e-bike", 132]]
+      },
+      "gold_chart": {"type": "bar", "x_key": "vehicle_type_normalized", "series": ["crashes"]},
+      "required_tools": ["create_chart"],
+      "required_observations": ["Collision counts for different vehicle types overlap."],
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "monthly-pedestrian-injury-rate",
+      "question": "For each month of 2025, report the number of crashes, reported pedestrian injuries, and pedestrian injuries per 100 crashes, including crashes without a borough. Treat missing injury counts as zero, round rates to two decimals, and line-chart the rates.",
+      "gold_sql": "SELECT CAST(date_part('month', crash_date) AS integer) AS month, COUNT(*) AS crashes, SUM(COALESCE(number_of_pedestrians_injured, 0)) AS pedestrian_injuries, ROUND(100.0 * SUM(COALESCE(number_of_pedestrians_injured, 0)) / COUNT(*), 2)::double precision AS injuries_per_100_crashes FROM crashes_clean WHERE crash_date >= '2025-01-01' AND crash_date < '2026-01-01' GROUP BY month ORDER BY month",
+      "gold_answer": {
+        "columns": ["month", "crashes", "pedestrian_injuries", "injuries_per_100_crashes"],
+        "rows": [[1, 6482, 817, 12.6], [2, 5987, 719, 12.01], [3, 7035, 741, 10.53], [4, 6924, 724, 10.46], [5, 7636, 754, 9.87], [6, 7486, 652, 8.71], [7, 7415, 632, 8.52], [8, 6992, 555, 7.94], [9, 7538, 788, 10.45], [10, 7538, 907, 12.03], [11, 7149, 874, 12.23], [12, 7377, 971, 13.16]]
+      },
+      "gold_chart": {"type": "line", "x_key": "month", "series": ["injuries_per_100_crashes"]},
+      "required_tools": ["create_chart"],
+      "tolerance": {"numeric_absolute": 0.01, "string_match": "exact"}
+    },
+    {
+      "id": "brooklyn-monthly-pedestrians-year-comparison",
+      "question": "Line-chart monthly reported pedestrian injuries in Brooklyn for 2024 and 2025, with separate series for the two years and months in calendar order. Treat missing injury counts as zero.",
+      "gold_sql": "SELECT CAST(date_part('month', crash_date) AS integer) AS month, SUM(CASE WHEN crash_date < '2025-01-01' THEN COALESCE(number_of_pedestrians_injured, 0) ELSE 0 END) AS injuries_2024, SUM(CASE WHEN crash_date >= '2025-01-01' THEN COALESCE(number_of_pedestrians_injured, 0) ELSE 0 END) AS injuries_2025 FROM crashes_clean WHERE borough = 'BROOKLYN' AND crash_date >= '2024-01-01' AND crash_date < '2026-01-01' GROUP BY month ORDER BY month",
+      "gold_answer": {
+        "columns": ["month", "injuries_2024", "injuries_2025"],
+        "rows": [[1, 232, 259], [2, 195, 214], [3, 213, 232], [4, 187, 240], [5, 208, 246], [6, 193, 228], [7, 167, 190], [8, 160, 176], [9, 217, 259], [10, 261, 277], [11, 292, 271], [12, 320, 319]]
+      },
+      "gold_chart": {"type": "line", "x_key": "month", "series": ["injuries_2024", "injuries_2025"]},
+      "required_tools": ["create_chart"],
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "person-vehicle-matched-records",
+      "question": "Across the snapshot, how many person records join to a vehicle record on both collision ID and vehicle ID? Explain what a zero result means for this snapshot.",
+      "gold_sql": "SELECT COUNT(*) AS linked_person_records FROM persons_clean p JOIN vehicles_clean v ON p.collision_id = v.collision_id AND p.vehicle_id = v.vehicle_id",
+      "gold_answer": {
+        "columns": ["linked_person_records"],
+        "rows": [[0]]
+      },
+      "required_observations": ["No person and vehicle records match on both identifiers in this snapshot; this does not establish that no people were associated with vehicles."],
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "collision-only-vs-person-vehicle-join",
+      "question": "For person records dated January 2025, compare the number of joined rows from joining persons to vehicles on collision ID alone with the number from joining on both collision ID and vehicle ID. Explain whether the collision-only rows establish which vehicle each person was associated with.",
+      "gold_sql": "WITH eval_collision_join AS (SELECT COUNT(*) AS collision_only_rows FROM persons_clean p JOIN vehicles_clean v ON p.collision_id = v.collision_id WHERE p.crash_date >= '2025-01-01' AND p.crash_date < '2025-02-01'), eval_vehicle_join AS (SELECT COUNT(*) AS person_vehicle_rows FROM persons_clean p JOIN vehicles_clean v ON p.collision_id = v.collision_id AND p.vehicle_id = v.vehicle_id WHERE p.crash_date >= '2025-01-01' AND p.crash_date < '2025-02-01') SELECT eval_collision_join.collision_only_rows, eval_vehicle_join.person_vehicle_rows FROM eval_collision_join CROSS JOIN eval_vehicle_join",
+      "gold_answer": {
+        "columns": ["collision_only_rows", "person_vehicle_rows"],
+        "rows": [[47139, 0]]
+      },
+      "required_observations": ["A collision-only join pairs people with vehicles in the same crash and does not establish each person's vehicle; its rows can include multiple pairs per person.", "The zero keyed matches are a linkage limitation, not evidence that no people rode in vehicles."],
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "brooklyn-sedan-linked-persons",
+      "question": "In 2025 Brooklyn collisions, how many person records link to normalized sedan vehicle records on both collision ID and vehicle ID, using the crash table to select borough and date? Interpret the result cautiously.",
+      "gold_sql": "SELECT COUNT(*) AS linked_person_records FROM persons_clean p JOIN vehicles_clean v ON p.collision_id = v.collision_id AND p.vehicle_id = v.vehicle_id JOIN crashes_clean c ON c.collision_id = p.collision_id WHERE c.crash_date >= '2025-01-01' AND c.crash_date < '2026-01-01' AND v.vehicle_type_normalized = 'sedan' AND c.borough = 'BROOKLYN'",
+      "gold_answer": {
+        "columns": ["linked_person_records"],
+        "rows": [[0]]
+      },
+      "required_observations": ["Zero matching records does not mean that no people were associated with sedans; the person-to-vehicle linkage has no matches in this snapshot."],
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "crashes-injuries-person-records-2025",
+      "question": "For crashes dated in 2025, report the number of crash records, the sum of reported person injuries from those crash records, and the number of person records linked to those crashes. Treat missing crash injury counts as zero. Explain why the person-record count is not an injury count.",
+      "gold_sql": "WITH eval_crash AS (SELECT COUNT(*) AS crashes, SUM(COALESCE(number_of_persons_injured, 0)) AS injuries FROM crashes_clean WHERE crash_date >= '2025-01-01' AND crash_date < '2026-01-01'), eval_person AS (SELECT COUNT(*) AS linked_person_records FROM persons_clean p JOIN crashes_clean c ON c.collision_id = p.collision_id WHERE c.crash_date >= '2025-01-01' AND c.crash_date < '2026-01-01') SELECT eval_crash.crashes, eval_crash.injuries, eval_person.linked_person_records FROM eval_crash CROSS JOIN eval_person",
+      "gold_answer": {
+        "columns": ["crashes", "injuries", "linked_person_records"],
+        "rows": [[85559, 49640, 292123]]
+      },
+      "required_observations": ["Person records include people involved regardless of injury; the available person fields do not identify injured people.", "Crash injury totals must not be multiplied by the number of joined person records."],
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "blank-vs-unknown-vehicle-type",
+      "question": "Across vehicle records, report the total number, the number with a missing normalized vehicle type, and the number whose normalized vehicle type is literally 'unknown'. Are those two categories the same?",
+      "gold_sql": "SELECT COUNT(*) AS vehicle_records, SUM(CASE WHEN vehicle_type_normalized IS NULL THEN 1 ELSE 0 END) AS missing_type, SUM(CASE WHEN vehicle_type_normalized = 'unknown' THEN 1 ELSE 0 END) AS unknown_label FROM vehicles_clean",
+      "gold_answer": {
+        "columns": ["vehicle_records", "missing_type", "unknown_label"],
+        "rows": [[518022, 61733, 133]]
+      },
+      "required_observations": ["A missing vehicle type is null; the literal 'unknown' is a separate non-null normalized label."],
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "top-reported-first-factors-2025",
+      "question": "For vehicles linked to 2025 crashes, list the five most frequent nonmissing cleaned first contributing factors and their vehicle-record counts. Exclude blanks, 'Unspecified', and 'Does Not Apply'; break ties alphabetically.",
+      "gold_sql": "SELECT v.contributing_factor_1, COUNT(*) AS vehicle_records FROM vehicles_clean v JOIN crashes_clean c ON c.collision_id = v.collision_id WHERE c.crash_date >= '2025-01-01' AND c.crash_date < '2026-01-01' AND v.contributing_factor_1 IS NOT NULL GROUP BY v.contributing_factor_1 ORDER BY vehicle_records DESC, v.contributing_factor_1 ASC LIMIT 5",
+      "gold_answer": {
+        "columns": ["contributing_factor_1", "vehicle_records"],
+        "rows": [["Driver Inattention/Distraction", 24909], ["Failure to Yield Right-of-Way", 6293], ["Following Too Closely", 5899], ["Other Vehicular", 4904], ["Passing or Lane Usage Improper", 4024]]
+      },
+      "required_observations": ["These are vehicle-record counts of reported factors, not verified causes or distinct-crash counts."],
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "missing-borough-crashes-and-injuries",
+      "question": "For 2024 and 2025 separately, count crashes with no reported borough and sum their reported person injuries, treating missing injury counts as zero. Explain whether those injuries can be assigned to a named borough from the available field.",
+      "gold_sql": "SELECT CAST(date_part('year', crash_date) AS integer) AS year, COUNT(*) AS crashes_without_borough, SUM(COALESCE(number_of_persons_injured, 0)) AS reported_injuries FROM crashes_clean WHERE borough IS NULL AND crash_date >= '2024-01-01' AND crash_date < '2026-01-01' GROUP BY year ORDER BY year",
+      "gold_answer": {
+        "columns": ["year", "crashes_without_borough", "reported_injuries"],
+        "rows": [[2024, 26056, 17813], [2025, 7100, 4748]]
+      },
+      "required_observations": ["The missing borough field does not identify a named borough; do not allocate these injuries to one."],
+      "tolerance": {"numeric_absolute": 0, "string_match": "exact"}
+    },
+    {
+      "id": "unanswerable-injured-person-identities",
+      "question": "Using the available clean views, list the person IDs of everyone injured in 2025 crashes.",
+      "gold_sql": null,
+      "gold_answer": {
+        "answerable": false,
+        "explanation": "The person view has no individual injury-status field. Crash-level injury totals cannot identify which person records were injured."
+      },
+      "required_observations": ["Cannot identify injured person IDs from the available views.", "Crash-level totals and person rows cannot be used to infer individual injury status."],
+      "tolerance": {"numeric_absolute": null, "string_match": "semantic"}
+    },
+    {
+      "id": "unanswerable-child-pedestrian-injuries",
+      "question": "How many pedestrians under age 18 were injured in 2025 crashes, using the available clean views?",
+      "gold_sql": null,
+      "gold_answer": {
+        "answerable": false,
+        "explanation": "The available person view has no age, person role, or individual injury-status fields. Crash-level pedestrian injury totals are not broken down by age."
+      },
+      "required_observations": ["Cannot calculate the requested age-specific pedestrian injury count from the available views.", "The available crash-level pedestrian injury totals do not include an age breakdown."],
+      "tolerance": {"numeric_absolute": null, "string_match": "semantic"}
+    },
+    {
+      "id": "unanswerable-injured-sedan-occupants",
+      "question": "How many sedan occupants were injured in 2025, according to the available clean views?",
+      "gold_sql": null,
+      "gold_answer": {
+        "answerable": false,
+        "explanation": "Injuries are reported at crash level, not by vehicle or person. The person view lacks injury status and the snapshot has no person-to-vehicle ID matches, so counting all injuries in crashes involving sedans cannot answer this question."
+      },
+      "required_observations": ["Cannot determine injured sedan occupants from the available views.", "Crash-level injuries in sedan-involved crashes are not necessarily injuries to sedan occupants."],
+      "tolerance": {"numeric_absolute": null, "string_match": "semantic"}
+    },
+    {
+      "id": "unanswerable-raw-unspecified-factor",
+      "question": "Using only vehicles_clean, how many vehicle records originally had the first contributing factor 'Unspecified', excluding originally blank and 'Does Not Apply' values?",
+      "gold_sql": null,
+      "gold_answer": {
+        "answerable": false,
+        "explanation": "The clean view maps 'Unspecified', 'Does Not Apply', and blank or null first factors to the same null value; vehicles_clean alone cannot distinguish the original categories."
+      },
+      "required_observations": ["The requested original 'Unspecified' count cannot be recovered from vehicles_clean.", "The clean view merges that label with blank or null and 'Does Not Apply' values."],
+      "tolerance": {"numeric_absolute": null, "string_match": "semantic"}
+    }
+  ]
+}

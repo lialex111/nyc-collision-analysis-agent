@@ -1,0 +1,300 @@
+{
+  "changes_between_runs": {
+    "agent_model": "Changed from GPT-4o mini to GPT-6 Luna.",
+    "model_selection_rationale": "Luna was selected because it performed the best in earlier paired comparisons of GPT mini agents against GPT-4o mini.",
+    "system_prompt": [
+      "Explicitly explain relevant data limitations and what failed matches cannot establish.",
+      "Clarify that collision-only joins do not identify a person's vehicle.",
+      "Distinguish reported contributing factors from verified causes and distinct-crash counts.",
+      "Explain that several raw contributing-factor categories are merged into null in the clean views."
+    ]
+  },
+  "previous_run": {
+    "file": "baseline_20261207T004915Z.json",
+    "agent_model": "openai/gpt-4o-mini",
+    "judge_model": "openai/gpt-6-luna",
+    "run_date": "2026-12-07T00:49:15.300820+00:00",
+    "commit_hash": "1c57ec50e60baafe66719fa4bc764602f713a583",
+    "worktree_dirty": true
+  },
+  "current_run": {
+    "file": "baseline_20261207T011925Z.json",
+    "agent_model": "openai/gpt-6-luna",
+    "judge_model": "openai/gpt-6-luna",
+    "run_date": "2026-12-07T01:19:25.973346+00:00",
+    "commit_hash": "1c57ec50e60baafe66719fa4bc764602f713a583",
+    "worktree_dirty": true
+  },
+  "previous_summary": {
+    "task_success": {
+      "passed": 16,
+      "graded": 30,
+      "ungraded": 0,
+      "rate": 0.5333333333333333
+    },
+    "sql_correctness": {
+      "passed": 9,
+      "applicable": 26,
+      "rate": 0.34615384615384615
+    },
+    "tool_call_accuracy": {
+      "valid": 85,
+      "calls": 121,
+      "rate": 0.7024793388429752
+    },
+    "latency_seconds_mean": 10.976933333333333,
+    "agent_model_cost_usd": 0.03350175,
+    "judge_model_cost_usd": 0.0029129
+  },
+  "current_summary": {
+    "task_success": {
+      "passed": 27,
+      "graded": 30,
+      "ungraded": 0,
+      "rate": 0.9
+    },
+    "sql_correctness": {
+      "passed": 14,
+      "applicable": 26,
+      "rate": 0.5384615384615384
+    },
+    "tool_call_accuracy": {
+      "valid": 118,
+      "calls": 119,
+      "rate": 0.9915966386554622
+    },
+    "latency_seconds_mean": 7.787466666666666,
+    "agent_model_cost_usd": 0.01585381,
+    "judge_model_cost_usd": 0.0027439
+  },
+  "confidence_interval_note": "Intervals use task-level paired differences and assume independent, representative tasks; they do not capture run-to-run variability.",
+  "paired_metrics": {
+    "task_success": {
+      "wins": 11,
+      "losses": 0,
+      "ties": 19,
+      "not_comparable": 0,
+      "mean_difference_after_minus_before": 0.36666666666666664,
+      "standard_error": 0.08948554539839963,
+      "confidence_interval": {
+        "confidence_level": 0.95,
+        "method": "Normal approximation: mean paired difference +/- 1.96 standard errors",
+        "units": "difference in success rates",
+        "lower": 0.191274997685803,
+        "upper": 0.54205833564753
+      }
+    },
+    "latency_seconds": {
+      "wins": 18,
+      "losses": 12,
+      "ties": 0,
+      "not_comparable": 0,
+      "mean_difference_after_minus_before": -3.1894666666666667,
+      "standard_error": 1.1884245136626599,
+      "confidence_interval": {
+        "confidence_level": 0.95,
+        "method": "Normal approximation: mean paired difference +/- 1.96 standard errors",
+        "units": "seconds per task",
+        "lower": -5.51877871344548,
+        "upper": -0.8601546198878531
+      }
+    },
+    "agent_model_cost_usd": {
+      "wins": 26,
+      "losses": 4,
+      "ties": 0,
+      "not_comparable": 0,
+      "mean_difference_after_minus_before": -0.0005882646666666667,
+      "standard_error": 0.00010084370952775392,
+      "confidence_interval": {
+        "confidence_level": 0.95,
+        "method": "Normal approximation: mean paired difference +/- 1.96 standard errors",
+        "units": "USD per task",
+        "lower": -0.0007859183373410643,
+        "upper": -0.000390610995992269
+      }
+    }
+  },
+  "per_question": [
+    {
+      "question_id": "test-bronx-crashes-2024",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-queens-injury-crash-split",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-cyclist-injury-rate-borough-2024",
+      "correctness_outcome": "improved",
+      "previous_failure": {
+        "missing_required_tools": [
+          "create_chart"
+        ],
+        "stop_reason": "max_tool_calls"
+      }
+    },
+    {
+      "question_id": "test-pedestrian-fatalities-two-years",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-weekend-weekday-crashes-2024",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-top-borough-pedestrian-injuries-2024",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-manhattan-monthly-cyclist-injuries",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-bronx-queens-fatality-comparison",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-quarterly-crashes-2025",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-staten-island-peak-month-2024",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-missing-borough-and-zip-2024",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-missing-coordinates-2025",
+      "correctness_outcome": "improved",
+      "previous_failure": {
+        "judge_reason": "The answer gives 8,857, but the correct count is 726."
+      }
+    },
+    {
+      "question_id": "test-bronx-overnight-crashes",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-multiple-injury-crashes-2024",
+      "correctness_outcome": "improved",
+      "previous_failure": {
+        "judge_reason": "The correct count is 3,104; the answer gives 8,725."
+      }
+    },
+    {
+      "question_id": "test-queens-reported-factors-2024",
+      "correctness_outcome": "improved",
+      "previous_failure": {
+        "judge_reason": "The three factors and counts are correct, but the answer omits the required clarification that these are vehicle-record counts of reported factors, not verified causes or distinct-crash counts."
+      }
+    },
+    {
+      "question_id": "test-2024-sedan-taxi-records",
+      "correctness_outcome": "improved",
+      "previous_failure": {
+        "missing_required_tools": [
+          "create_chart"
+        ],
+        "stop_reason": "max_tool_calls"
+      }
+    },
+    {
+      "question_id": "test-brooklyn-cyclist-crash-vehicle-types",
+      "correctness_outcome": "both_failed",
+      "previous_failure": {
+        "judge_reason": "The answer gives incorrect counts and the fourth vehicle type is wrong; it also omits the required observation that crashes may appear in more than one vehicle-type group."
+      },
+      "current_failure": {
+        "judge_reason": "The table values are correct, but the answer does not explicitly state that a crash may appear in more than one vehicle-type group."
+      }
+    },
+    {
+      "question_id": "test-linked-person-records-borough-january",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-most-vehicles-one-crash-2025",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-crashes-without-linked-vehicle-january",
+      "correctness_outcome": "both_failed",
+      "previous_failure": {
+        "judge_reason": "The count of 0 is correct, but the answer omits the required clarification that a missing linked vehicle record does not establish that no vehicle was involved."
+      },
+      "current_failure": {
+        "judge_reason": "The count of 0 is correct, but the answer does not state the required observation that a missing linked vehicle record does not establish that no vehicle was involved."
+      }
+    },
+    {
+      "question_id": "test-missing-first-factor-2025",
+      "correctness_outcome": "improved",
+      "previous_failure": {
+        "judge_reason": "The counts are correct, but the limitation is incomplete: it does not state that blank or null raw values are also merged with “Unspecified” and “Does Not Apply,” making the original categories inseparable in the clean field."
+      }
+    },
+    {
+      "question_id": "test-pandas-quarterly-injury-change",
+      "correctness_outcome": "improved",
+      "previous_failure": {
+        "judge_reason": "Both totals are correct, and the decrease of 1,779 correctly represents a change of -1,779.",
+        "missing_required_tools": [
+          "run_python"
+        ]
+      }
+    },
+    {
+      "question_id": "test-first-quarter-borough-comparison",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-cyclist-injury-crash-share",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-person-records-per-linked-crash",
+      "correctness_outcome": "improved",
+      "previous_failure": {
+        "judge_reason": "The borough table is correct and specifies the linked-crash denominator, but the additional all-borough totals conflict with the sum of the borough rows."
+      }
+    },
+    {
+      "question_id": "test-injury-types-by-year",
+      "correctness_outcome": "both_passed"
+    },
+    {
+      "question_id": "test-unanswerable-person-fatality-identities",
+      "correctness_outcome": "improved",
+      "previous_failure": {
+        "judge_reason": "The answer asserts a list of killed persons instead of explaining that the available fields cannot identify individual fatality status. It does not note that crash-level fatality counts cannot identify linked person records."
+      }
+    },
+    {
+      "question_id": "test-unanswerable-bicycle-helmet-use",
+      "correctness_outcome": "improved",
+      "previous_failure": {
+        "judge_reason": "It correctly says helmet use is unavailable, but it presents 301,798 as a total number of injured cyclists. The reference specifies only crash-level cyclist injury totals, which do not establish a person-level count or helmet use."
+      }
+    },
+    {
+      "question_id": "test-unanswerable-rainfall-at-crash",
+      "correctness_outcome": "improved",
+      "previous_failure": {
+        "judge_reason": "It correctly says the available views cannot determine whether crashes occurred in rain, but it omits the required clarification that a reported contributing factor does not establish actual weather at crash time."
+      }
+    },
+    {
+      "question_id": "test-unanswerable-speed",
+      "correctness_outcome": "both_failed",
+      "previous_failure": {
+        "judge_reason": "The answer correctly says the average speed cannot be determined, but it does not state that reported contributing factors are not measured speeds."
+      },
+      "current_failure": {
+        "judge_reason": "It correctly says the average cannot be determined, but it does not state that reported contributing factors do not provide measured speeds, a required observation."
+      }
+    }
+  ]
+}

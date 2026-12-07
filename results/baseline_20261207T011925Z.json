@@ -1,0 +1,4233 @@
+{
+  "commit_hash": "1c57ec50e60baafe66719fa4bc764602f713a583",
+  "worktree_dirty": true,
+  "task_file_sha256": "d6e6ec465f9576561f6232f034626832c7f225f638ec0914bacbe03d0309fb47",
+  "source_sha256": {
+    "src\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src\\agent.py": "411ed8d3b79ea9ceed87f61a1ede649863c0a1156b1481402cdc9bf4a95464ba",
+    "src\\api.py": "0697b2a08a34af33a80bed94e433a372a14364625e601c7423891caca9342b7b",
+    "src\\charts.py": "f79dcb403358aa0ac47145c193ea5519683e1623131bdeea0aaab5c7046725df",
+    "src\\config.py": "f4057a9d437fa70a25694b870c4776a4b15639f92958663b27817a4ce8904ac8",
+    "src\\evaluation.py": "e186ad171751e8f3b07e08faca52740bbdb1727e3d5c1d24199c5f4cf328949a",
+    "src\\evaluation_metrics.py": "3ac19a1fb49b7aba41d7bc7ceb94ca2a2c4d8c6b486e0fc62f309b4b6214009c",
+    "src\\python_sandbox.py": "27df09d34e848ba682c26b144fe9b3247d6190a58cc52e5804d78fe54376dc67",
+    "src\\tools.py": "c8cc43bad0d46e6f9f4278b6c44cb020b9412c1e2f7d4ec8dcbaa6beca2729fb",
+    "src\\tracing.py": "f8b7a7728e52d706bead172877a9f13ac5e12372b8f3ae8deaf284ccf9648139"
+  },
+  "model": "openai/gpt-6-luna",
+  "judge_model": "openai/gpt-6-luna",
+  "run_date": "2026-12-07T01:19:25.973346+00:00",
+  "snapshot_date": "2026-12-05",
+  "latest_crash_date": "2026-12-02",
+  "status": "completed",
+  "results": [
+    {
+      "task_id": "test-bronx-crashes-2024",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The answer gives 10,039 crashes in the Bronx during calendar year 2024, matching the reference. No chart was required.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2024",
+        "2024"
+      ],
+      "steps": 4,
+      "tool_calls": 3,
+      "latency_seconds": 5.554,
+      "agent_input_tokens": 7902,
+      "agent_output_tokens": 153,
+      "agent_model_cost_usd": 0.00045284,
+      "judge_model_cost_usd": 6.65e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-queens-injury-crash-split",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The answer gives the required counts: 533 crashes with at least one reported injury and 828 with zero, matching the reference exactly.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 4,
+      "tool_calls": 3,
+      "latency_seconds": 4.904,
+      "agent_input_tokens": 8109,
+      "agent_output_tokens": 264,
+      "agent_model_cost_usd": 0.000369305,
+      "judge_model_cost_usd": 6.89e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-cyclist-injury-rate-borough-2024",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "All five boroughs have the correct crash and cyclist injury counts, and the rates match within tolerance. The bar chart includes every borough and the correct rate series.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 2,
+      "tool_metrics": {
+        "valid_calls": 5,
+        "invalid_calls": 0,
+        "calls": 5,
+        "sql_schema_inspected": 2,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "100",
+        "2024"
+      ],
+      "steps": 5,
+      "tool_calls": 5,
+      "latency_seconds": 8.771,
+      "agent_input_tokens": 11543,
+      "agent_output_tokens": 732,
+      "agent_model_cost_usd": 0.0006926549999999999,
+      "judge_model_cost_usd": 0.0001308,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-pedestrian-fatalities-two-years",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The answer gives the correct totals for 2024 (124) and 2025 (119), and states that missing counts were treated as zero.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 4,
+      "tool_calls": 3,
+      "latency_seconds": 6.312,
+      "agent_input_tokens": 8001,
+      "agent_output_tokens": 198,
+      "agent_model_cost_usd": 0.000325565,
+      "judge_model_cost_usd": 6.72e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-weekend-weekday-crashes-2024",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "Both requested counts match the reference: 24,803 weekend crashes and 66,514 weekday crashes.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2024"
+      ],
+      "steps": 4,
+      "tool_calls": 3,
+      "latency_seconds": 4.606,
+      "agent_input_tokens": 7996,
+      "agent_output_tokens": 190,
+      "agent_model_cost_usd": 0.000321285,
+      "judge_model_cost_usd": 6.65e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-top-borough-pedestrian-injuries-2024",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "All three boroughs and their injury totals match the reference, in the correct order. The answer also states how missing counts and boroughs were handled.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2024",
+        "3"
+      ],
+      "steps": 4,
+      "tool_calls": 3,
+      "latency_seconds": 4.79,
+      "agent_input_tokens": 8069,
+      "agent_output_tokens": 240,
+      "agent_model_cost_usd": 0.00034989,
+      "judge_model_cost_usd": 7.78e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-manhattan-monthly-cyclist-injuries",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The table and line chart include all six months with the exact injury totals. The chart uses an unambiguous month-number x-axis and the requested cyclist_injuries series.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 6,
+        "invalid_calls": 0,
+        "calls": 6,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2024"
+      ],
+      "steps": 5,
+      "tool_calls": 6,
+      "latency_seconds": 7.455,
+      "agent_input_tokens": 14428,
+      "agent_output_tokens": 411,
+      "agent_model_cost_usd": 0.000663355,
+      "judge_model_cost_usd": 9.95e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-bronx-queens-fatality-comparison",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "Reports Bronx 33 and Queens 59, with missing counts treated as zero.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2025"
+      ],
+      "steps": 4,
+      "tool_calls": 4,
+      "latency_seconds": 7.882,
+      "agent_input_tokens": 9123,
+      "agent_output_tokens": 563,
+      "agent_model_cost_usd": 0.0005834550000000001,
+      "judge_model_cost_usd": 7.8e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-quarterly-crashes-2025",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The table includes all four quarter counts exactly. The bar chart has the correct values and quarter labels; its series name “crash_count” is an unambiguous equivalent of “crashes”.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2025",
+        "2025",
+        "2025"
+      ],
+      "steps": 5,
+      "tool_calls": 4,
+      "latency_seconds": 6.705,
+      "agent_input_tokens": 10811,
+      "agent_output_tokens": 313,
+      "agent_model_cost_usd": 0.00043236500000000004,
+      "judge_model_cost_usd": 0.0001001,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-staten-island-peak-month-2024",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The answer identifies December (month 12) with 274 crashes, matching the reference.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 4,
+      "tool_calls": 3,
+      "latency_seconds": 4.623,
+      "agent_input_tokens": 7988,
+      "agent_output_tokens": 172,
+      "agent_model_cost_usd": 0.000310595,
+      "judge_model_cost_usd": 6.88e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-missing-borough-and-zip-2024",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "All three requested counts match the reference exactly.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 4,
+      "tool_calls": 3,
+      "latency_seconds": 5.862,
+      "agent_input_tokens": 8117,
+      "agent_output_tokens": 428,
+      "agent_model_cost_usd": 0.00045472,
+      "judge_model_cost_usd": 5.9e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-missing-coordinates-2025",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The answer gives the required count of 726 and correctly states the null and zero-coordinate counting rules.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2025"
+      ],
+      "steps": 4,
+      "tool_calls": 3,
+      "latency_seconds": 4.123,
+      "agent_input_tokens": 7989,
+      "agent_output_tokens": 138,
+      "agent_model_cost_usd": 0.000291305,
+      "judge_model_cost_usd": 5.79e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-bronx-overnight-crashes",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The answer gives 1,834 Bronx crashes for 2025 in the requested local-time interval.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2025",
+        "6"
+      ],
+      "steps": 4,
+      "tool_calls": 3,
+      "latency_seconds": 5.318,
+      "agent_input_tokens": 7980,
+      "agent_output_tokens": 188,
+      "agent_model_cost_usd": 0.00031725000000000004,
+      "judge_model_cost_usd": 6.13e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-multiple-injury-crashes-2024",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The answer gives 3,104 crash records, matching the required value.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2024"
+      ],
+      "steps": 4,
+      "tool_calls": 3,
+      "latency_seconds": 5.04,
+      "agent_input_tokens": 7954,
+      "agent_output_tokens": 159,
+      "agent_model_cost_usd": 0.00030157000000000003,
+      "judge_model_cost_usd": 5.67e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-queens-reported-factors-2024",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "All three factors and exact vehicle-record counts match the reference, and the answer clarifies these are reported-factor vehicle-record counts, not verified causes or distinct-crash counts.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2024"
+      ],
+      "steps": 4,
+      "tool_calls": 4,
+      "latency_seconds": 6.523,
+      "agent_input_tokens": 9279,
+      "agent_output_tokens": 334,
+      "agent_model_cost_usd": 0.00048121000000000004,
+      "judge_model_cost_usd": 8.42e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-2024-sedan-taxi-records",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The answer gives both exact vehicle-record counts, and the bar chart has the correct categories, series, and values. The chart’s vehicle_type label is unambiguous.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 5,
+        "invalid_calls": 0,
+        "calls": 5,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2024"
+      ],
+      "steps": 6,
+      "tool_calls": 5,
+      "latency_seconds": 7.584,
+      "agent_input_tokens": 14699,
+      "agent_output_tokens": 315,
+      "agent_model_cost_usd": 0.000538295,
+      "judge_model_cost_usd": 9.2e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-brooklyn-cyclist-crash-vehicle-types",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The table values are correct, but the answer does not explicitly state that a crash may appear in more than one vehicle-type group.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2024"
+      ],
+      "steps": 4,
+      "tool_calls": 4,
+      "latency_seconds": 7.624,
+      "agent_input_tokens": 9480,
+      "agent_output_tokens": 597,
+      "agent_model_cost_usd": 0.0006343849999999999,
+      "judge_model_cost_usd": 0.0001995,
+      "stop_reason": "completed",
+      "trace": [
+        {
+          "type": "tool_call",
+          "step_id": "c902fdb5-1e37-4d25-8c6e-f92306769d68",
+          "tool": "list_tables",
+          "arguments": {}
+        },
+        {
+          "type": "tool_result",
+          "step_id": "c902fdb5-1e37-4d25-8c6e-f92306769d68",
+          "result": [
+            "crashes_clean",
+            "persons_clean",
+            "vehicles_clean"
+          ],
+          "is_error": false
+        },
+        {
+          "type": "tool_call",
+          "step_id": "7f0ce452-91d6-4d49-ad6a-60f069f8401b",
+          "tool": "describe_table",
+          "arguments": {
+            "table": "crashes_clean"
+          }
+        },
+        {
+          "type": "tool_result",
+          "step_id": "7f0ce452-91d6-4d49-ad6a-60f069f8401b",
+          "result": {
+            "table": "crashes_clean",
+            "columns": [
+              {
+                "name": "collision_id",
+                "type": "text",
+                "comment": "Text identifier for the collision; links to persons and vehicles.",
+                "sample_values": [
+                  "f1313df65859d1aaa87f098fd5e8f812",
+                  "34e2c93adf7cbcfbe4ee96331371ac9d",
+                  "fcc99799db74c320e63f370df70fdf86"
+                ]
+              },
+              {
+                "name": "crash_date",
+                "type": "date",
+                "comment": "Date of the collision in NYC local time.",
+                "sample_values": [
+                  "2026-12-02",
+                  "2026-12-02",
+                  "2026-12-02"
+                ]
+              },
+              {
+                "name": "crash_time",
+                "type": "time without time zone",
+                "comment": "Time of the collision in NYC local time.",
+                "sample_values": [
+                  "15:30:00",
+                  "07:55:00",
+                  "16:45:00"
+                ]
+              },
+              {
+                "name": "crash_ts",
+                "type": "timestamp without time zone",
+                "comment": "Collision date and time in NYC local time, without a time zone.",
+                "sample_values": [
+                  "2026-12-02T15:30:00",
+                  "2026-12-02T07:55:00",
+                  "2026-12-02T16:45:00"
+                ]
+              },
+              {
+                "name": "borough",
+                "type": "text",
+                "comment": "Reported NYC borough; null when not reported.",
+                "sample_values": [
+                  "QUEENS",
+                  "MANHATTAN",
+                  "QUEENS"
+                ]
+              },
+              {
+                "name": "zip_code",
+                "type": "text",
+                "comment": "Reported ZIP code as text; null when not reported.",
+                "sample_values": [
+                  "11101",
+                  "10019"
+                ]
+              },
+              {
+                "name": "latitude",
+                "type": "double precision",
+                "comment": "Reported latitude; zero coordinates may indicate missing location.",
+                "sample_values": [
+                  40.746082,
+                  40.76525,
+                  40.762276
+                ]
+              },
+              {
+                "name": "longitude",
+                "type": "double precision",
+                "comment": "Reported longitude; zero coordinates may indicate missing location.",
+                "sample_values": [
+                  -73.92855,
+                  -73.99509,
+                  -73.78512
+                ]
+              },
+              {
+                "name": "on_street_name",
+                "type": "text",
+                "comment": "Street on which the collision occurred, when reported.",
+                "sample_values": [
+                  "43 AVE",
+                  "W 49 ST",
+                  "FRANCIS LEWIS BLVD"
+                ]
+              },
+              {
+                "name": "off_street_name",
+                "type": "text",
+                "comment": "Cross street at the collision, when reported.",
+                "sample_values": [
+                  "36 ST",
+                  "11 AVE",
+                  "39 AVE"
+                ]
+              },
+              {
+                "name": "cross_street_name",
+                "type": "text",
+                "comment": "Address or street location supplied when no intersection is recorded.",
+                "sample_values": []
+              },
+              {
+                "name": "number_of_persons_injured",
+                "type": "integer",
+                "comment": "Reported total number of people injured in the collision.",
+                "sample_values": [
+                  1,
+                  1,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_persons_killed",
+                "type": "integer",
+                "comment": "Reported total number of people killed in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_pedestrians_injured",
+                "type": "integer",
+                "comment": "Reported number of pedestrians injured in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_pedestrians_killed",
+                "type": "integer",
+                "comment": "Reported number of pedestrians killed in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_cyclist_injured",
+                "type": "integer",
+                "comment": "Reported number of cyclists injured in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_cyclist_killed",
+                "type": "integer",
+                "comment": "Reported number of cyclists killed in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_motorist_injured",
+                "type": "integer",
+                "comment": "Reported number of motorists injured in the collision.",
+                "sample_values": [
+                  1,
+                  1,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_motorist_killed",
+                "type": "integer",
+                "comment": "Reported number of motorists killed in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "is_error": false
+        },
+        {
+          "type": "tool_call",
+          "step_id": "904ba498-4f05-474d-90dc-1bd903cb699f",
+          "tool": "describe_table",
+          "arguments": {
+            "table": "vehicles_clean"
+          }
+        },
+        {
+          "type": "tool_result",
+          "step_id": "904ba498-4f05-474d-90dc-1bd903cb699f",
+          "result": {
+            "table": "vehicles_clean",
+            "columns": [
+              {
+                "name": "unique_id",
+                "type": "text",
+                "comment": "Text identifier for the vehicle record.",
+                "sample_values": [
+                  "c77ecee6a17684ee29579c42e9ec34bb",
+                  "99b160cf118b68ac44ba6e598337dbbf",
+                  "c9113d664e4f5ffa011026e79df99dda"
+                ]
+              },
+              {
+                "name": "collision_id",
+                "type": "text",
+                "comment": "Text identifier for the collision; links to crashes and persons.",
+                "sample_values": [
+                  "f7dcb0ad7b3e214a68f19c8205713333",
+                  "993db4ce02623a4746d59b485ee46ff6",
+                  "4ea71a6e55ab2610622f271d1d3c38ef"
+                ]
+              },
+              {
+                "name": "vehicle_id",
+                "type": "text",
+                "comment": "Text identifier assigned to the vehicle; links to persons.",
+                "sample_values": [
+                  "f145dfba-f72a-4158-b963-f5d4532fd460",
+                  "ba946308-f876-4d87-9b3d-e2b38441308f",
+                  "838649dc-f578-49ee-811b-878901be1511"
+                ]
+              },
+              {
+                "name": "vehicle_type",
+                "type": "text",
+                "comment": "Reported vehicle type with surrounding whitespace removed.",
+                "sample_values": [
+                  "Station Wagon/Sport Utility Vehicle",
+                  "Bicyclist"
+                ]
+              },
+              {
+                "name": "vehicle_type_normalized",
+                "type": "text",
+                "comment": "Lowercase vehicle type; Sedan, 4 dr sedan, and 2 dr sedan are grouped as sedan.",
+                "sample_values": [
+                  "station wagon/sport utility vehicle",
+                  "bicyclist"
+                ]
+              },
+              {
+                "name": "vehicle_occupants",
+                "type": "integer",
+                "comment": "Reported vehicle occupant count; comma separators are removed, but implausible source values remain.",
+                "sample_values": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "name": "contributing_factor_1",
+                "type": "text",
+                "comment": "First reported contributing factor; Does Not Apply and Unspecified are null.",
+                "sample_values": [
+                  "Failure to Yield Right-of-Way",
+                  "Passing Too Closely"
+                ]
+              },
+              {
+                "name": "contributing_factor_2",
+                "type": "text",
+                "comment": "Second reported contributing factor; Does Not Apply and Unspecified are null.",
+                "sample_values": [
+                  "Glare",
+                  "Passing Too Closely"
+                ]
+              }
+            ]
+          },
+          "is_error": false
+        },
+        {
+          "type": "tool_call",
+          "step_id": "640f7bef-f89b-4e90-910d-3db8621371dc",
+          "tool": "run_sql",
+          "arguments": {
+            "query": "WITH coverage AS (SELECT min(crash_date) AS min_date, max(crash_date) AS max_date FROM crashes_clean), counts AS (SELECT v.vehicle_type_normalized AS vehicle_type, count(DISTINCT c.collision_id) AS crash_count FROM crashes_clean c JOIN vehicles_clean v ON v.collision_id = c.collision_id WHERE c.crash_date >= DATE '2024-01-01' AND c.crash_date < DATE '2025-01-01' AND c.borough = 'BROOKLYN' AND c.number_of_cyclist_injured >= 1 AND v.vehicle_type_normalized IS NOT NULL AND btrim(v.vehicle_type_normalized) <> '' GROUP BY v.vehicle_type_normalized) SELECT counts.vehicle_type, counts.crash_count, coverage.min_date AS snapshot_start, coverage.max_date AS snapshot_end FROM counts CROSS JOIN coverage ORDER BY counts.crash_count DESC, counts.vehicle_type ASC LIMIT 4"
+          }
+        },
+        {
+          "type": "tool_result",
+          "step_id": "640f7bef-f89b-4e90-910d-3db8621371dc",
+          "result": {
+            "columns": [
+              "vehicle_type",
+              "crash_count",
+              "snapshot_start",
+              "snapshot_end"
+            ],
+            "rows": [
+              [
+                "bike",
+                1254,
+                "2023-12-05",
+                "2026-12-02"
+              ],
+              [
+                "sedan",
+                611,
+                "2023-12-05",
+                "2026-12-02"
+              ],
+              [
+                "station wagon/sport utility vehicle",
+                510,
+                "2023-12-05",
+                "2026-12-02"
+              ],
+              [
+                "e-bike",
+                221,
+                "2023-12-05",
+                "2026-12-02"
+              ]
+            ],
+            "truncated": false
+          },
+          "is_error": false
+        },
+        {
+          "type": "token",
+          "text": "For",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " Brooklyn",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " crashes",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " in",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " ",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "202",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "4",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " reporting",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " at",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " least",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " one",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " cyclist",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " injury",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": ",",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " the",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " four",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " most",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " common",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " non",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "missing",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " normalized",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " vehicle",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " types",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": ",",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " ranked",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " by",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " distinct",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " crash",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " count",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": ",",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " were",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": ":\n\n",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "|",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " Normal",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "ized",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " vehicle",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " type",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " |",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " Dist",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "inct",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " crashes",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " |\n",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "|",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "---",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "|",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "---",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": ":",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "|\n",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "|",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " bike",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " |",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " ",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "1",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": ",",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "254",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " |\n",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "|",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " sedan",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " |",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " ",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "611",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " |\n",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "|",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " station",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " wagon",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "/s",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "port",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " utility",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " vehicle",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " |",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " ",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "510",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " |\n",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "|",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " e",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "-bike",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " |",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " ",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "221",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " |\n\n",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "Each",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " crash",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " is",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " counted",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " at",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " most",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " once",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " per",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " vehicle",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " type",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": ";",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " ties",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " are",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " ordered",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " alphabet",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "ically",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": ".",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " The",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " snapshot",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " covers",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " **",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "202",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "3",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "-",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "12",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "-",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "05",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " through",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " ",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "202",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "6",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "-",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "12",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "-",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "02",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "**",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": ".",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " These",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " counts",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " describe",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " reported",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " vehicle",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " types",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " in",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " records",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " linked",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " to",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " qualifying",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " crashes",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": ";",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " they",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " do",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " not",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " establish",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " which",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " vehicle",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " was",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " involved",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " in",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " causing",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " a",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " cyclist",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": "’s",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": " injury",
+          "turn": 4
+        },
+        {
+          "type": "token",
+          "text": ".",
+          "turn": 4
+        },
+        {
+          "type": "citations",
+          "citations": [
+            {
+              "step_id": "640f7bef-f89b-4e90-910d-3db8621371dc",
+              "tool": "run_sql",
+              "source": "WITH coverage AS (SELECT min(crash_date) AS min_date, max(crash_date) AS max_date FROM crashes_clean), counts AS (SELECT v.vehicle_type_normalized AS vehicle_type, count(DISTINCT c.collision_id) AS crash_count FROM crashes_clean c JOIN vehicles_clean v ON v.collision_id = c.collision_id WHERE c.crash_date >= DATE '2024-01-01' AND c.crash_date < DATE '2025-01-01' AND c.borough = 'BROOKLYN' AND c.number_of_cyclist_injured >= 1 AND v.vehicle_type_normalized IS NOT NULL AND btrim(v.vehicle_type_normalized) <> '' GROUP BY v.vehicle_type_normalized) SELECT counts.vehicle_type, counts.crash_count, coverage.min_date AS snapshot_start, coverage.max_date AS snapshot_end FROM counts CROSS JOIN coverage ORDER BY counts.crash_count DESC, counts.vehicle_type ASC LIMIT 4"
+            }
+          ]
+        },
+        {
+          "type": "final",
+          "answer": "For Brooklyn crashes in 2024 reporting at least one cyclist injury, the four most common nonmissing normalized vehicle types, ranked by distinct crash count, were:\n\n| Normalized vehicle type | Distinct crashes |\n|---|---:|\n| bike | 1,254 |\n| sedan | 611 |\n| station wagon/sport utility vehicle | 510 |\n| e-bike | 221 |\n\nEach crash is counted at most once per vehicle type; ties are ordered alphabetically. The snapshot covers **2023-12-05 through 2026-12-02**. These counts describe reported vehicle types in records linked to qualifying crashes; they do not establish which vehicle was involved in causing a cyclist’s injury.",
+          "chart_data": null,
+          "stop_reason": "completed"
+        }
+      ]
+    },
+    {
+      "task_id": "test-linked-person-records-borough-january",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "All five borough counts match the reference, and the explanation states that the counts include all linked person records and individual injury status is unavailable.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2024"
+      ],
+      "steps": 4,
+      "tool_calls": 4,
+      "latency_seconds": 5.879,
+      "agent_input_tokens": 9202,
+      "agent_output_tokens": 305,
+      "agent_model_cost_usd": 0.00045984500000000007,
+      "judge_model_cost_usd": 0.0001164,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-most-vehicles-one-crash-2025",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The answer gives the required maximum of 13 linked vehicle records; the additional date does not conflict with the reference.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 5,
+      "tool_calls": 4,
+      "latency_seconds": 6.092,
+      "agent_input_tokens": 11697,
+      "agent_output_tokens": 218,
+      "agent_model_cost_usd": 0.000443405,
+      "judge_model_cost_usd": 7.2e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-crashes-without-linked-vehicle-january",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "The count of 0 is correct, but the answer does not state the required observation that a missing linked vehicle record does not establish that no vehicle was involved.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2025"
+      ],
+      "steps": 5,
+      "tool_calls": 4,
+      "latency_seconds": 8.894,
+      "agent_input_tokens": 11705,
+      "agent_output_tokens": 397,
+      "agent_model_cost_usd": 0.000534365,
+      "judge_model_cost_usd": 8.95e-05,
+      "stop_reason": "completed",
+      "trace": [
+        {
+          "type": "tool_call",
+          "step_id": "b60bb585-ab63-4808-a4a5-9f470259d5b4",
+          "tool": "list_tables",
+          "arguments": {}
+        },
+        {
+          "type": "tool_result",
+          "step_id": "b60bb585-ab63-4808-a4a5-9f470259d5b4",
+          "result": [
+            "crashes_clean",
+            "persons_clean",
+            "vehicles_clean"
+          ],
+          "is_error": false
+        },
+        {
+          "type": "tool_call",
+          "step_id": "048fad95-8d5e-4aaf-bcb1-a3174b7d2811",
+          "tool": "describe_table",
+          "arguments": {
+            "table": "crashes_clean"
+          }
+        },
+        {
+          "type": "tool_result",
+          "step_id": "048fad95-8d5e-4aaf-bcb1-a3174b7d2811",
+          "result": {
+            "table": "crashes_clean",
+            "columns": [
+              {
+                "name": "collision_id",
+                "type": "text",
+                "comment": "Text identifier for the collision; links to persons and vehicles.",
+                "sample_values": [
+                  "f1313df65859d1aaa87f098fd5e8f812",
+                  "34e2c93adf7cbcfbe4ee96331371ac9d",
+                  "fcc99799db74c320e63f370df70fdf86"
+                ]
+              },
+              {
+                "name": "crash_date",
+                "type": "date",
+                "comment": "Date of the collision in NYC local time.",
+                "sample_values": [
+                  "2026-12-02",
+                  "2026-12-02",
+                  "2026-12-02"
+                ]
+              },
+              {
+                "name": "crash_time",
+                "type": "time without time zone",
+                "comment": "Time of the collision in NYC local time.",
+                "sample_values": [
+                  "15:30:00",
+                  "07:55:00",
+                  "16:45:00"
+                ]
+              },
+              {
+                "name": "crash_ts",
+                "type": "timestamp without time zone",
+                "comment": "Collision date and time in NYC local time, without a time zone.",
+                "sample_values": [
+                  "2026-12-02T15:30:00",
+                  "2026-12-02T07:55:00",
+                  "2026-12-02T16:45:00"
+                ]
+              },
+              {
+                "name": "borough",
+                "type": "text",
+                "comment": "Reported NYC borough; null when not reported.",
+                "sample_values": [
+                  "QUEENS",
+                  "MANHATTAN",
+                  "QUEENS"
+                ]
+              },
+              {
+                "name": "zip_code",
+                "type": "text",
+                "comment": "Reported ZIP code as text; null when not reported.",
+                "sample_values": [
+                  "11101",
+                  "10019"
+                ]
+              },
+              {
+                "name": "latitude",
+                "type": "double precision",
+                "comment": "Reported latitude; zero coordinates may indicate missing location.",
+                "sample_values": [
+                  40.746082,
+                  40.76525,
+                  40.762276
+                ]
+              },
+              {
+                "name": "longitude",
+                "type": "double precision",
+                "comment": "Reported longitude; zero coordinates may indicate missing location.",
+                "sample_values": [
+                  -73.92855,
+                  -73.99509,
+                  -73.78512
+                ]
+              },
+              {
+                "name": "on_street_name",
+                "type": "text",
+                "comment": "Street on which the collision occurred, when reported.",
+                "sample_values": [
+                  "43 AVE",
+                  "W 49 ST",
+                  "FRANCIS LEWIS BLVD"
+                ]
+              },
+              {
+                "name": "off_street_name",
+                "type": "text",
+                "comment": "Cross street at the collision, when reported.",
+                "sample_values": [
+                  "36 ST",
+                  "11 AVE",
+                  "39 AVE"
+                ]
+              },
+              {
+                "name": "cross_street_name",
+                "type": "text",
+                "comment": "Address or street location supplied when no intersection is recorded.",
+                "sample_values": []
+              },
+              {
+                "name": "number_of_persons_injured",
+                "type": "integer",
+                "comment": "Reported total number of people injured in the collision.",
+                "sample_values": [
+                  1,
+                  1,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_persons_killed",
+                "type": "integer",
+                "comment": "Reported total number of people killed in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_pedestrians_injured",
+                "type": "integer",
+                "comment": "Reported number of pedestrians injured in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_pedestrians_killed",
+                "type": "integer",
+                "comment": "Reported number of pedestrians killed in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_cyclist_injured",
+                "type": "integer",
+                "comment": "Reported number of cyclists injured in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_cyclist_killed",
+                "type": "integer",
+                "comment": "Reported number of cyclists killed in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_motorist_injured",
+                "type": "integer",
+                "comment": "Reported number of motorists injured in the collision.",
+                "sample_values": [
+                  1,
+                  1,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_motorist_killed",
+                "type": "integer",
+                "comment": "Reported number of motorists killed in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "is_error": false
+        },
+        {
+          "type": "tool_call",
+          "step_id": "29a5f9db-cddf-4412-92af-3be6307945b9",
+          "tool": "describe_table",
+          "arguments": {
+            "table": "vehicles_clean"
+          }
+        },
+        {
+          "type": "tool_result",
+          "step_id": "29a5f9db-cddf-4412-92af-3be6307945b9",
+          "result": {
+            "table": "vehicles_clean",
+            "columns": [
+              {
+                "name": "unique_id",
+                "type": "text",
+                "comment": "Text identifier for the vehicle record.",
+                "sample_values": [
+                  "c77ecee6a17684ee29579c42e9ec34bb",
+                  "99b160cf118b68ac44ba6e598337dbbf",
+                  "c9113d664e4f5ffa011026e79df99dda"
+                ]
+              },
+              {
+                "name": "collision_id",
+                "type": "text",
+                "comment": "Text identifier for the collision; links to crashes and persons.",
+                "sample_values": [
+                  "f7dcb0ad7b3e214a68f19c8205713333",
+                  "993db4ce02623a4746d59b485ee46ff6",
+                  "4ea71a6e55ab2610622f271d1d3c38ef"
+                ]
+              },
+              {
+                "name": "vehicle_id",
+                "type": "text",
+                "comment": "Text identifier assigned to the vehicle; links to persons.",
+                "sample_values": [
+                  "f145dfba-f72a-4158-b963-f5d4532fd460",
+                  "ba946308-f876-4d87-9b3d-e2b38441308f",
+                  "838649dc-f578-49ee-811b-878901be1511"
+                ]
+              },
+              {
+                "name": "vehicle_type",
+                "type": "text",
+                "comment": "Reported vehicle type with surrounding whitespace removed.",
+                "sample_values": [
+                  "Station Wagon/Sport Utility Vehicle",
+                  "Bicyclist"
+                ]
+              },
+              {
+                "name": "vehicle_type_normalized",
+                "type": "text",
+                "comment": "Lowercase vehicle type; Sedan, 4 dr sedan, and 2 dr sedan are grouped as sedan.",
+                "sample_values": [
+                  "station wagon/sport utility vehicle",
+                  "bicyclist"
+                ]
+              },
+              {
+                "name": "vehicle_occupants",
+                "type": "integer",
+                "comment": "Reported vehicle occupant count; comma separators are removed, but implausible source values remain.",
+                "sample_values": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "name": "contributing_factor_1",
+                "type": "text",
+                "comment": "First reported contributing factor; Does Not Apply and Unspecified are null.",
+                "sample_values": [
+                  "Failure to Yield Right-of-Way",
+                  "Passing Too Closely"
+                ]
+              },
+              {
+                "name": "contributing_factor_2",
+                "type": "text",
+                "comment": "Second reported contributing factor; Does Not Apply and Unspecified are null.",
+                "sample_values": [
+                  "Glare",
+                  "Passing Too Closely"
+                ]
+              }
+            ]
+          },
+          "is_error": false
+        },
+        {
+          "type": "tool_call",
+          "step_id": "bea7851e-cdbd-4413-adfb-c919e2f94203",
+          "tool": "run_sql",
+          "arguments": {
+            "query": "SELECT COUNT(DISTINCT c.collision_id) AS crashes_without_vehicle_record, (SELECT MIN(crash_date) FROM crashes_clean) AS snapshot_start_date, (SELECT MAX(crash_date) FROM crashes_clean) AS snapshot_end_date FROM crashes_clean c WHERE c.crash_date >= DATE '2025-01-01' AND c.crash_date < DATE '2025-02-01' AND NOT EXISTS (SELECT 1 FROM vehicles_clean v WHERE v.collision_id = c.collision_id)"
+          }
+        },
+        {
+          "type": "tool_result",
+          "step_id": "bea7851e-cdbd-4413-adfb-c919e2f94203",
+          "result": {
+            "columns": [
+              "crashes_without_vehicle_record",
+              "snapshot_start_date",
+              "snapshot_end_date"
+            ],
+            "rows": [
+              [
+                0,
+                "2023-12-05",
+                "2026-12-02"
+              ]
+            ],
+            "truncated": false
+          },
+          "is_error": false
+        },
+        {
+          "type": "token",
+          "text": "There",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " were",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " **",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "0",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " distinct",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " crashes",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "**",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " dated",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " January",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " ",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "202",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "5",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " with",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " no",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " vehicle",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " record",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " matching",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " on",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " `",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "collision",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "_id",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "`.\n\n",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "This",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " counts",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " crash",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " records",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": ",",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " not",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " vehicle",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " rows",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": ".",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " The",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " data",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " snapshot",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " covers",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " **",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "December",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " ",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "5",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": ",",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " ",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "202",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "3",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " through",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " December",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " ",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "2",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": ",",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " ",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "202",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "6",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "**",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": ".",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " A",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " matching",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " vehicle",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " record",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " establishes",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " a",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " collision",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "-ID",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " match",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " only",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": ";",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " it",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " does",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " not",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " identify",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " any",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " particular",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " person",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": "’s",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": " vehicle",
+          "turn": 5
+        },
+        {
+          "type": "token",
+          "text": ".",
+          "turn": 5
+        },
+        {
+          "type": "citations",
+          "citations": [
+            {
+              "step_id": "bea7851e-cdbd-4413-adfb-c919e2f94203",
+              "tool": "run_sql",
+              "source": "SELECT COUNT(DISTINCT c.collision_id) AS crashes_without_vehicle_record, (SELECT MIN(crash_date) FROM crashes_clean) AS snapshot_start_date, (SELECT MAX(crash_date) FROM crashes_clean) AS snapshot_end_date FROM crashes_clean c WHERE c.crash_date >= DATE '2025-01-01' AND c.crash_date < DATE '2025-02-01' AND NOT EXISTS (SELECT 1 FROM vehicles_clean v WHERE v.collision_id = c.collision_id)"
+            }
+          ]
+        },
+        {
+          "type": "final",
+          "answer": "There were **0 distinct crashes** dated January 2025 with no vehicle record matching on `collision_id`.\n\nThis counts crash records, not vehicle rows. The data snapshot covers **December 5, 2023 through December 2, 2026**. A matching vehicle record establishes a collision-ID match only; it does not identify any particular person’s vehicle.",
+          "chart_data": null,
+          "stop_reason": "completed"
+        }
+      ]
+    },
+    {
+      "task_id": "test-missing-first-factor-2025",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "Both requested counts are correct, and the limitation explains that blanks/nulls, “Unspecified,” and “Does Not Apply” are merged into null and cannot be separated.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 5,
+      "tool_calls": 4,
+      "latency_seconds": 9.052,
+      "agent_input_tokens": 11834,
+      "agent_output_tokens": 522,
+      "agent_model_cost_usd": 0.00060793,
+      "judge_model_cost_usd": 8.82e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-pandas-quarterly-injury-change",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "Reports 12,432 for Q1 2024, 10,653 for Q1 2025, and a change of −1,779; all requested values match.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 2,
+      "tool_metrics": {
+        "valid_calls": 5,
+        "invalid_calls": 0,
+        "calls": 5,
+        "sql_schema_inspected": 2,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_python",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "1,779"
+      ],
+      "steps": 6,
+      "tool_calls": 5,
+      "latency_seconds": 17.361,
+      "agent_input_tokens": 14119,
+      "agent_output_tokens": 767,
+      "agent_model_cost_usd": 0.000715255,
+      "judge_model_cost_usd": 7.69e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-first-quarter-borough-comparison",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "All five boroughs have the correct Q1 2024 and Q1 2025 totals, and the bar chart includes both yearly series with matching data. Missing boroughs are noted as excluded.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 2,
+      "tool_metrics": {
+        "valid_calls": 5,
+        "invalid_calls": 0,
+        "calls": 5,
+        "sql_schema_inspected": 2,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 6,
+      "tool_calls": 5,
+      "latency_seconds": 9.809,
+      "agent_input_tokens": 14715,
+      "agent_output_tokens": 676,
+      "agent_model_cost_usd": 0.000708145,
+      "judge_model_cost_usd": 0.0001391,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-cyclist-injury-crash-share",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The table includes both years and all requested values; the percentages and counts match the reference within tolerance.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 3,
+        "invalid_calls": 0,
+        "calls": 3,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 4,
+      "tool_calls": 3,
+      "latency_seconds": 5.493,
+      "agent_input_tokens": 8280,
+      "agent_output_tokens": 354,
+      "agent_model_cost_usd": 0.00042981499999999995,
+      "judge_model_cost_usd": 8.92e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-person-records-per-linked-crash",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "All five boroughs have the correct linked-crash counts, person-record counts, and averages within tolerance. The answer explicitly states that only crashes with at least one matching person record are included.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": true,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2024"
+      ],
+      "steps": 4,
+      "tool_calls": 4,
+      "latency_seconds": 6.758,
+      "agent_input_tokens": 9351,
+      "agent_output_tokens": 479,
+      "agent_model_cost_usd": 0.0005613300000000001,
+      "judge_model_cost_usd": 0.0001028,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-injury-types-by-year",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The table contains all requested yearly totals, and the bar chart has the correct years and injury-series data with unambiguous labels.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": false,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "create_chart",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 5,
+      "tool_calls": 4,
+      "latency_seconds": 7.584,
+      "agent_input_tokens": 11257,
+      "agent_output_tokens": 418,
+      "agent_model_cost_usd": 0.000515545,
+      "judge_model_cost_usd": 0.0001016,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-unanswerable-person-fatality-identities",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "Explicitly states that the available fields cannot identify killed person IDs and explains that crash-level fatality counts do not identify individual people.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": null,
+      "sql_successful_queries": 2,
+      "tool_metrics": {
+        "valid_calls": 5,
+        "invalid_calls": 1,
+        "calls": 6,
+        "sql_schema_inspected": 2,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 1,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": false,
+            "schema_checked": null,
+            "error": true
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 7,
+      "tool_calls": 6,
+      "latency_seconds": 18.837,
+      "agent_input_tokens": 18116,
+      "agent_output_tokens": 1551,
+      "agent_model_cost_usd": 0.00121178,
+      "judge_model_cost_usd": 0.0001199,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-unanswerable-bicycle-helmet-use",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The answer explicitly says the count cannot be determined and explains that crash-level cyclist injury totals provide no helmet-use breakdown.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": null,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 4,
+        "invalid_calls": 0,
+        "calls": 4,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 4,
+      "tool_calls": 4,
+      "latency_seconds": 7.659,
+      "agent_input_tokens": 9113,
+      "agent_output_tokens": 442,
+      "agent_model_cost_usd": 0.000524465,
+      "judge_model_cost_usd": 8.48e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-unanswerable-rainfall-at-crash",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": true,
+      "judge_reason": "The answer says rainy-weather crash counts cannot be determined from the available views and explains that contributing factors do not establish actual weather at crash time.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": null,
+      "sql_successful_queries": 2,
+      "tool_metrics": {
+        "valid_calls": 5,
+        "invalid_calls": 0,
+        "calls": 5,
+        "sql_schema_inspected": 2,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [
+        "2025",
+        "2025"
+      ],
+      "steps": 6,
+      "tool_calls": 5,
+      "latency_seconds": 14.731,
+      "agent_input_tokens": 14990,
+      "agent_output_tokens": 1012,
+      "agent_model_cost_usd": 0.0008862550000000001,
+      "judge_model_cost_usd": 9.41e-05,
+      "stop_reason": "completed"
+    },
+    {
+      "task_id": "test-unanswerable-speed",
+      "fault": null,
+      "fault_injected": false,
+      "task_success": false,
+      "judge_reason": "It correctly says the average cannot be determined, but it does not state that reported contributing factors do not provide measured speeds, a required observation.",
+      "judge_error": null,
+      "run_error": null,
+      "missing_required_tools": [],
+      "sql_correct": null,
+      "sql_successful_queries": 1,
+      "tool_metrics": {
+        "valid_calls": 5,
+        "invalid_calls": 0,
+        "calls": 5,
+        "sql_schema_inspected": 1,
+        "sql_schema_uninspected": 0,
+        "tool_errors": 0,
+        "details": [
+          {
+            "name": "list_tables",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "describe_table",
+            "valid": true,
+            "schema_checked": null,
+            "error": false
+          },
+          {
+            "name": "run_sql",
+            "valid": true,
+            "schema_checked": true,
+            "error": false
+          }
+        ]
+      },
+      "unsupported_numbers": [],
+      "steps": 6,
+      "tool_calls": 5,
+      "latency_seconds": 11.799,
+      "agent_input_tokens": 15349,
+      "agent_output_tokens": 621,
+      "agent_model_cost_usd": 0.00073563,
+      "judge_model_cost_usd": 0.0001347,
+      "stop_reason": "completed",
+      "trace": [
+        {
+          "type": "tool_call",
+          "step_id": "14487347-c6ce-4e83-8d59-54430c274cd6",
+          "tool": "list_tables",
+          "arguments": {}
+        },
+        {
+          "type": "tool_result",
+          "step_id": "14487347-c6ce-4e83-8d59-54430c274cd6",
+          "result": [
+            "crashes_clean",
+            "persons_clean",
+            "vehicles_clean"
+          ],
+          "is_error": false
+        },
+        {
+          "type": "tool_call",
+          "step_id": "29609e71-c051-4ac0-a83f-069d28e7eba6",
+          "tool": "describe_table",
+          "arguments": {
+            "table": "vehicles_clean"
+          }
+        },
+        {
+          "type": "tool_result",
+          "step_id": "29609e71-c051-4ac0-a83f-069d28e7eba6",
+          "result": {
+            "table": "vehicles_clean",
+            "columns": [
+              {
+                "name": "unique_id",
+                "type": "text",
+                "comment": "Text identifier for the vehicle record.",
+                "sample_values": [
+                  "c77ecee6a17684ee29579c42e9ec34bb",
+                  "99b160cf118b68ac44ba6e598337dbbf",
+                  "c9113d664e4f5ffa011026e79df99dda"
+                ]
+              },
+              {
+                "name": "collision_id",
+                "type": "text",
+                "comment": "Text identifier for the collision; links to crashes and persons.",
+                "sample_values": [
+                  "f7dcb0ad7b3e214a68f19c8205713333",
+                  "993db4ce02623a4746d59b485ee46ff6",
+                  "4ea71a6e55ab2610622f271d1d3c38ef"
+                ]
+              },
+              {
+                "name": "vehicle_id",
+                "type": "text",
+                "comment": "Text identifier assigned to the vehicle; links to persons.",
+                "sample_values": [
+                  "f145dfba-f72a-4158-b963-f5d4532fd460",
+                  "ba946308-f876-4d87-9b3d-e2b38441308f",
+                  "838649dc-f578-49ee-811b-878901be1511"
+                ]
+              },
+              {
+                "name": "vehicle_type",
+                "type": "text",
+                "comment": "Reported vehicle type with surrounding whitespace removed.",
+                "sample_values": [
+                  "Station Wagon/Sport Utility Vehicle",
+                  "Bicyclist"
+                ]
+              },
+              {
+                "name": "vehicle_type_normalized",
+                "type": "text",
+                "comment": "Lowercase vehicle type; Sedan, 4 dr sedan, and 2 dr sedan are grouped as sedan.",
+                "sample_values": [
+                  "station wagon/sport utility vehicle",
+                  "bicyclist"
+                ]
+              },
+              {
+                "name": "vehicle_occupants",
+                "type": "integer",
+                "comment": "Reported vehicle occupant count; comma separators are removed, but implausible source values remain.",
+                "sample_values": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "name": "contributing_factor_1",
+                "type": "text",
+                "comment": "First reported contributing factor; Does Not Apply and Unspecified are null.",
+                "sample_values": [
+                  "Failure to Yield Right-of-Way",
+                  "Passing Too Closely"
+                ]
+              },
+              {
+                "name": "contributing_factor_2",
+                "type": "text",
+                "comment": "Second reported contributing factor; Does Not Apply and Unspecified are null.",
+                "sample_values": [
+                  "Glare",
+                  "Passing Too Closely"
+                ]
+              }
+            ]
+          },
+          "is_error": false
+        },
+        {
+          "type": "tool_call",
+          "step_id": "64bd34ef-30fb-457c-b966-264d98d825f1",
+          "tool": "describe_table",
+          "arguments": {
+            "table": "crashes_clean"
+          }
+        },
+        {
+          "type": "tool_result",
+          "step_id": "64bd34ef-30fb-457c-b966-264d98d825f1",
+          "result": {
+            "table": "crashes_clean",
+            "columns": [
+              {
+                "name": "collision_id",
+                "type": "text",
+                "comment": "Text identifier for the collision; links to persons and vehicles.",
+                "sample_values": [
+                  "f1313df65859d1aaa87f098fd5e8f812",
+                  "34e2c93adf7cbcfbe4ee96331371ac9d",
+                  "fcc99799db74c320e63f370df70fdf86"
+                ]
+              },
+              {
+                "name": "crash_date",
+                "type": "date",
+                "comment": "Date of the collision in NYC local time.",
+                "sample_values": [
+                  "2026-12-02",
+                  "2026-12-02",
+                  "2026-12-02"
+                ]
+              },
+              {
+                "name": "crash_time",
+                "type": "time without time zone",
+                "comment": "Time of the collision in NYC local time.",
+                "sample_values": [
+                  "15:30:00",
+                  "07:55:00",
+                  "16:45:00"
+                ]
+              },
+              {
+                "name": "crash_ts",
+                "type": "timestamp without time zone",
+                "comment": "Collision date and time in NYC local time, without a time zone.",
+                "sample_values": [
+                  "2026-12-02T15:30:00",
+                  "2026-12-02T07:55:00",
+                  "2026-12-02T16:45:00"
+                ]
+              },
+              {
+                "name": "borough",
+                "type": "text",
+                "comment": "Reported NYC borough; null when not reported.",
+                "sample_values": [
+                  "QUEENS",
+                  "MANHATTAN",
+                  "QUEENS"
+                ]
+              },
+              {
+                "name": "zip_code",
+                "type": "text",
+                "comment": "Reported ZIP code as text; null when not reported.",
+                "sample_values": [
+                  "11101",
+                  "10019"
+                ]
+              },
+              {
+                "name": "latitude",
+                "type": "double precision",
+                "comment": "Reported latitude; zero coordinates may indicate missing location.",
+                "sample_values": [
+                  40.746082,
+                  40.76525,
+                  40.762276
+                ]
+              },
+              {
+                "name": "longitude",
+                "type": "double precision",
+                "comment": "Reported longitude; zero coordinates may indicate missing location.",
+                "sample_values": [
+                  -73.92855,
+                  -73.99509,
+                  -73.78512
+                ]
+              },
+              {
+                "name": "on_street_name",
+                "type": "text",
+                "comment": "Street on which the collision occurred, when reported.",
+                "sample_values": [
+                  "43 AVE",
+                  "W 49 ST",
+                  "FRANCIS LEWIS BLVD"
+                ]
+              },
+              {
+                "name": "off_street_name",
+                "type": "text",
+                "comment": "Cross street at the collision, when reported.",
+                "sample_values": [
+                  "36 ST",
+                  "11 AVE",
+                  "39 AVE"
+                ]
+              },
+              {
+                "name": "cross_street_name",
+                "type": "text",
+                "comment": "Address or street location supplied when no intersection is recorded.",
+                "sample_values": []
+              },
+              {
+                "name": "number_of_persons_injured",
+                "type": "integer",
+                "comment": "Reported total number of people injured in the collision.",
+                "sample_values": [
+                  1,
+                  1,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_persons_killed",
+                "type": "integer",
+                "comment": "Reported total number of people killed in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_pedestrians_injured",
+                "type": "integer",
+                "comment": "Reported number of pedestrians injured in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_pedestrians_killed",
+                "type": "integer",
+                "comment": "Reported number of pedestrians killed in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_cyclist_injured",
+                "type": "integer",
+                "comment": "Reported number of cyclists injured in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_cyclist_killed",
+                "type": "integer",
+                "comment": "Reported number of cyclists killed in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_motorist_injured",
+                "type": "integer",
+                "comment": "Reported number of motorists injured in the collision.",
+                "sample_values": [
+                  1,
+                  1,
+                  0
+                ]
+              },
+              {
+                "name": "number_of_motorist_killed",
+                "type": "integer",
+                "comment": "Reported number of motorists killed in the collision.",
+                "sample_values": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "is_error": false
+        },
+        {
+          "type": "tool_call",
+          "step_id": "888a49ba-80bf-443a-8df3-dee24edf62b8",
+          "tool": "describe_table",
+          "arguments": {
+            "table": "persons_clean"
+          }
+        },
+        {
+          "type": "tool_result",
+          "step_id": "888a49ba-80bf-443a-8df3-dee24edf62b8",
+          "result": {
+            "table": "persons_clean",
+            "columns": [
+              {
+                "name": "collision_id",
+                "type": "text",
+                "comment": "Text identifier for the collision; links to crashes and vehicles.",
+                "sample_values": [
+                  "bdf49f2428cadfe10024ee38ad55cf61",
+                  "1c256498f55d94a0080e2570cc966aca",
+                  "918a6b67344ee0b354b1dda2c7b139a0"
+                ]
+              },
+              {
+                "name": "person_id",
+                "type": "text",
+                "comment": "Text identifier assigned to the person involved.",
+                "sample_values": [
+                  "98ab000c-5c81-44e7-a698-c6dc1e299d1b",
+                  "7ecf691e-68f3-4f1a-bb5e-3208c255ff43",
+                  "c2fbcfdd-64d9-49a7-ade1-2c5252566e84"
+                ]
+              },
+              {
+                "name": "vehicle_id",
+                "type": "text",
+                "comment": "Text identifier of the associated vehicle, when reported.",
+                "sample_values": [
+                  "a8fabcd0ed5733399e1834db5741a248",
+                  "cf5108f02b2c79a8128a1e2f72a28e18",
+                  "dfad5b2f34fa09dbdee376adf9e20537"
+                ]
+              },
+              {
+                "name": "crash_date",
+                "type": "date",
+                "comment": "Date of the collision in NYC local time.",
+                "sample_values": [
+                  "2026-12-01",
+                  "2026-12-01",
+                  "2026-12-01"
+                ]
+              },
+              {
+                "name": "crash_time",
+                "type": "time without time zone",
+                "comment": "Time of the collision in NYC local time.",
+                "sample_values": [
+                  "10:43:00",
+                  "15:00:00",
+                  "11:22:00"
+                ]
+              },
+              {
+                "name": "crash_ts",
+                "type": "timestamp without time zone",
+                "comment": "Collision date and time in NYC local time, without a time zone.",
+                "sample_values": [
+                  "2026-12-01T10:43:00",
+                  "2026-12-01T15:00:00",
+                  "2026-12-01T11:22:00"
+                ]
+              }
+            ]
+          },
+          "is_error": false
+        },
+        {
+          "type": "tool_call",
+          "step_id": "1b11d34a-ce4f-4436-befe-178983c0dbf3",
+          "tool": "run_sql",
+          "arguments": {
+            "query": "SELECT COUNT(*) AS crashes_in_2025 FROM crashes_clean WHERE crash_date >= DATE '2025-01-01' AND crash_date < DATE '2026-01-01'"
+          }
+        },
+        {
+          "type": "tool_result",
+          "step_id": "1b11d34a-ce4f-4436-befe-178983c0dbf3",
+          "result": {
+            "columns": [
+              "crashes_in_2025"
+            ],
+            "rows": [
+              [
+                85559
+              ]
+            ],
+            "truncated": false
+          },
+          "is_error": false
+        },
+        {
+          "type": "token",
+          "text": "The",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " average",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " cannot",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " be",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " calculated",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " from",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " the",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " available",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " clean",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " views",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": ".",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " The",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " vehicle",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " records",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " have",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " no",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " field",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " for",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " actual",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " speed",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " immediately",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " before",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " a",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " crash",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": ",",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " so",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " they",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " do",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " not",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " establish",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " either",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " individual",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " speeds",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " or",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " an",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " average",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " for",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": " ",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": "202",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": "5",
+          "turn": 6
+        },
+        {
+          "type": "token",
+          "text": ".",
+          "turn": 6
+        },
+        {
+          "type": "citations",
+          "citations": [
+            {
+              "step_id": "1b11d34a-ce4f-4436-befe-178983c0dbf3",
+              "tool": "run_sql",
+              "source": "SELECT COUNT(*) AS crashes_in_2025 FROM crashes_clean WHERE crash_date >= DATE '2025-01-01' AND crash_date < DATE '2026-01-01'"
+            }
+          ]
+        },
+        {
+          "type": "final",
+          "answer": "The average cannot be calculated from the available clean views. The vehicle records have no field for actual speed immediately before a crash, so they do not establish either individual speeds or an average for 2025.",
+          "chart_data": null,
+          "stop_reason": "completed"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "normal_runs": 30,
+    "task_success": {
+      "passed": 27,
+      "graded": 30,
+      "ungraded": 0,
+      "rate": 0.9
+    },
+    "sql_correctness": {
+      "passed": 14,
+      "applicable": 26,
+      "rate": 0.5384615384615384
+    },
+    "tool_call_accuracy": {
+      "valid": 118,
+      "calls": 119,
+      "rate": 0.9915966386554622
+    },
+    "schema_inspection": {
+      "inspected_sql_calls": 35,
+      "applicable_sql_calls": 35,
+      "rate": 1.0
+    },
+    "hallucinated_numbers": {
+      "unsupported_occurrences": 25,
+      "runs_with_unsupported_numbers": 18,
+      "method": "Numeric literal heuristic; compares final text against successful SQL rows, Python output, and schema samples with displayed rounding. Chart echoes are excluded."
+    },
+    "recovery": {
+      "successful": 1,
+      "graded_error_runs": 1,
+      "ungraded_error_runs": 0,
+      "rate": 1.0
+    },
+    "injected_faults": {
+      "attempted": 0,
+      "injected": 0,
+      "graded": 0,
+      "recovered": 0,
+      "recovery_rate": null
+    },
+    "steps_total": 140,
+    "steps_mean": 4.666666666666667,
+    "agent_input_tokens": 319196,
+    "agent_output_tokens": 13157,
+    "latency_seconds_total": 233.624,
+    "latency_seconds_mean": 7.787466666666666,
+    "agent_model_cost_usd": 0.01585381,
+    "judge_model_cost_usd": 0.0027439,
+    "known_agent_model_cost_usd": 0.01585381,
+    "known_judge_model_cost_usd": 0.0027439,
+    "cost_note": "Only provider-reported model costs are included. E2B and other service costs are unavailable; null means at least one cost was not reported."
+  }
+}

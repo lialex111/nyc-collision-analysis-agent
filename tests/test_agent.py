@@ -2,6 +2,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
+from pathlib import Path
 from threading import Barrier, Lock
 from types import SimpleNamespace
 
@@ -71,6 +72,40 @@ def disable_tracing(monkeypatch):
     monkeypatch.setattr(agent, "request_trace", lambda model: nullcontext(None))
     monkeypatch.setattr(agent, "llm_generation", lambda model: nullcontext(None))
     monkeypatch.setattr(agent, "tool_span", lambda name: nullcontext(None))
+
+
+def test_agent_defaults_to_gpt_6_luna(monkeypatch):
+    monkeypatch.setattr(agent, "get_setting", lambda name, default: default)
+
+    _, _, selected_model = agent._prepare_run(
+        "Question",
+        None,
+        object(),
+        agent.MAX_STEPS,
+        agent.MAX_TOOL_CALLS,
+        agent.DEFAULT_TIMEOUT_SECONDS,
+    )
+
+    assert selected_model == "openai/gpt-6-luna"
+
+
+def test_agent_sends_five_examples_separate_from_evaluation_sets():
+    client = FakeClient([FakeMessage(content="Answer")])
+    agent.run_agent("A new question", client=client)
+    prompt = client.requests[0]["messages"][0]["content"]
+    examples = []
+    for index in range(1, 6):
+        example = prompt.split(f"Example {index}\n", 1)[1].split("\nExample ", 1)[0]
+        question = next(line.removeprefix("Question: ") for line in example.splitlines()
+                        if line.startswith("Question: "))
+        assert "\nAnswer:" in example
+        examples.append(question)
+    assert len(set(examples)) == 5
+    data = Path(__file__).resolve().parents[1] / "data"
+    for name in ("eval_tasks_dev.json", "eval_tasks.json"):
+        tasks = json.loads((data / name).read_text(encoding="utf-8"))["tasks"]
+        assert set(examples).isdisjoint(task["question"] for task in tasks)
+    assert "not evidence for the current question" in prompt
 
 
 def test_agent_calls_registered_tool_and_returns_final_answer(monkeypatch):

@@ -96,7 +96,7 @@ to the agent, not every detail in the original records.
 
 ## Graded evaluation tasks
 
-Run the 40-question evaluation against the configured snapshot:
+Run the 30-question test evaluation against the configured snapshot:
 
 ```powershell
 python -m src.evaluation

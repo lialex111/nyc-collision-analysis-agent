@@ -5,6 +5,7 @@ import sys
 import pytest
 
 from src import agent, evaluation, tools
+from src.charts import ChartData
 from src.python_sandbox import SandboxRun
 from src.tools import ToolSpec
 
@@ -149,10 +150,12 @@ def test_recovery_is_measured_only_for_error_runs():
     }
 
 
-def test_run_case_uses_actual_sql_result_and_required_tools(monkeypatch):
+def test_run_case_uses_actual_sql_result_and_required_tools(monkeypatch, tmp_path):
     events = [
+        {"type": "token", "text": "Checking the data.", "turn": 1},
         call("1", "run_sql", {"query": "SELECT count(*) FROM crashes_clean"}),
         result("1", {"columns": ["count"], "rows": [[42]], "truncated": False}),
+        {"type": "final", "answer": "42 crashes", "chart_data": None, "stop_reason": "completed"},
     ]
     agent_result = agent.AgentResult(
         final_answer="42 crashes", history=[], steps=2, tool_calls=1, stop_reason="completed"
@@ -176,11 +179,34 @@ def test_run_case_uses_actual_sql_result_and_required_tools(monkeypatch):
     assert outcome["task_success"] is False
     assert outcome["missing_required_tools"] == ["run_python"]
     assert outcome["unsupported_numbers"] == []
+    assert outcome["trace"] == events
+    output = tmp_path / "report.json"
+    evaluation._write(output, {"results": [outcome]})
+    assert json.loads(output.read_text(encoding="utf-8"))["results"][0]["trace"] == events
+
+
+def test_successful_case_does_not_save_trace(monkeypatch):
+    def stream(*args, **kwargs):
+        yield {"type": "token", "text": "Answer", "turn": 1}
+        return agent.AgentResult(
+            final_answer="Answer", history=[], steps=1, tool_calls=0, stop_reason="completed"
+        )
+
+    monkeypatch.setattr(agent, "stream_agent", stream)
+    monkeypatch.setattr(
+        evaluation, "judge_answer",
+        lambda *args: (evaluation.Judgment(success=True, reason="Matches."), 0.01),
+    )
+    outcome = evaluation.run_case(
+        {"id": "test", "question": "Question"}, None, set(), None, "model", "judge"
+    )
+    assert outcome["task_success"] is True
+    assert "trace" not in outcome
 
 
 def test_judge_failure_is_not_counted_as_success(monkeypatch):
     def stream(*args, **kwargs):
-        yield from ()
+        yield {"type": "token", "text": "Answer", "turn": 1}
         return agent.AgentResult(
             final_answer="Answer", history=[], steps=1, tool_calls=0, stop_reason="completed"
         )
@@ -196,11 +222,14 @@ def test_judge_failure_is_not_counted_as_success(monkeypatch):
     )
     assert outcome["task_success"] is None
     assert "invalid judge JSON" in outcome["judge_error"]
+    assert outcome["trace"] == [{"type": "token", "text": "Answer", "turn": 1}]
 
 
 def test_agent_failure_is_recorded_as_ungraded(monkeypatch):
     def stream(*args, **kwargs):
-        yield from ()
+        yield call("1", "run_sql", {"query": "SELECT count(*) FROM crashes_clean"})
+        yield result("1", {"columns": ["count"], "rows": [[1]], "truncated": False})
+        yield {"type": "token", "text": "Partial", "turn": 2}
         raise RuntimeError("model unavailable")
 
     monkeypatch.setattr(agent, "stream_agent", stream)
@@ -213,10 +242,15 @@ def test_agent_failure_is_recorded_as_ungraded(monkeypatch):
     assert outcome["steps"] is None
     assert "model unavailable" in outcome["run_error"]
     assert outcome["judge_model_cost_usd"] == 0.0
+    assert outcome["trace"] == [
+        call("1", "run_sql", {"query": "SELECT count(*) FROM crashes_clean"}),
+        result("1", {"columns": ["count"], "rows": [[1]], "truncated": False}),
+        {"type": "token", "text": "Partial", "turn": 2},
+    ]
 
 
 def test_ci_tasks_reuse_questions_and_sql_but_not_full_snapshot_answers():
-    full = json.loads(evaluation.TASKS_PATH.read_text(encoding="utf-8"))
+    full = json.loads((evaluation.ROOT / "data" / "eval_tasks_dev.json").read_text(encoding="utf-8"))
     ci = json.loads((evaluation.ROOT / "tests" / "fixtures" / "ci" / "eval_tasks_ci.json").read_text(encoding="utf-8"))
     originals = {task["id"]: task for task in full["tasks"]}
     assert len(ci["tasks"]) == 5
@@ -226,6 +260,67 @@ def test_ci_tasks_reuse_questions_and_sql_but_not_full_snapshot_answers():
         assert task["question"] == original["question"]
         assert task["gold_sql"] == original["gold_sql"]
         assert task["gold_answer"] != original["gold_answer"]
+
+
+def test_held_out_tasks_are_disjoint_and_compatible():
+    dev = json.loads((evaluation.ROOT / "data" / "eval_tasks_dev.json").read_text(encoding="utf-8"))
+    held_out = json.loads(evaluation.TASKS_PATH.read_text(encoding="utf-8"))
+    tasks = held_out["tasks"]
+    assert len(tasks) == 30
+    assert len({task["id"] for task in tasks}) == len(tasks)
+    assert {task["id"] for task in tasks}.isdisjoint(task["id"] for task in dev["tasks"])
+    assert {task["question"] for task in tasks}.isdisjoint(
+        task["question"] for task in dev["tasks"]
+    )
+    for key in ("snapshot_date", "latest_crash_date", "date_window"):
+        assert held_out[key] == dev[key]
+
+    views = {"crashes_clean", "persons_clean", "vehicles_clean"}
+    for task in tasks:
+        if task["gold_sql"] is None:
+            assert task["gold_answer"]["answerable"] is False
+            assert task["tolerance"]["string_match"] == "semantic"
+            continue
+        tools._validate_sql(task["gold_sql"], views)
+        answer = task["gold_answer"]
+        assert answer["rows"] and len(answer["rows"]) <= tools.MAX_ROWS
+        assert all(len(row) == len(answer["columns"]) for row in answer["rows"])
+        if "gold_chart" in task:
+            assert "create_chart" in task["required_tools"]
+            chart = task["gold_chart"]
+            keys = {chart["x_key"], *chart["series"]}
+            ChartData.model_validate({
+                **chart,
+                "data": [
+                    {key: value for key, value in zip(answer["columns"], row) if key in keys}
+                    for row in answer["rows"]
+                ],
+            })
+
+
+def test_runner_defaults_to_test_set(monkeypatch, tmp_path):
+    task_file = evaluation.ROOT / "data" / "eval_tasks.json"
+    task = json.loads(task_file.read_text(encoding="utf-8"))["tasks"][0]
+    output = tmp_path / "report.json"
+    monkeypatch.setattr(sys, "argv", [
+        "evaluation", "--task", task["id"], "--no-faults", "--output", str(output)
+    ])
+    monkeypatch.setattr(tools, "list_tables", lambda: ["crashes_clean"])
+    monkeypatch.setattr(tools, "run_sql", lambda query: task["gold_answer"])
+    monkeypatch.setattr(agent, "_client", lambda: object())
+    monkeypatch.setattr(evaluation, "_git", lambda *args: "")
+    monkeypatch.setattr(evaluation, "flush_langfuse", lambda: None)
+    monkeypatch.setattr(evaluation, "summarize", lambda results: {"runs": len(results)})
+    monkeypatch.setattr(
+        evaluation, "run_case",
+        lambda selected, *args: {
+            "task_id": selected["id"], "run_error": None, "judge_error": None,
+        },
+    )
+    evaluation.main()
+    report = json.loads(output.read_text(encoding="utf-8"))
+    assert [item["task_id"] for item in report["results"]] == [task["id"]]
+    assert report["task_file_sha256"] == hashlib.sha256(task_file.read_bytes()).hexdigest()
 
 
 def test_runner_uses_specified_task_file(monkeypatch, tmp_path):
@@ -245,21 +340,27 @@ def test_runner_uses_specified_task_file(monkeypatch, tmp_path):
     monkeypatch.setattr(tools, "list_tables", lambda: ["crashes_clean"])
     monkeypatch.setattr(tools, "run_sql", lambda query: {"columns": ["count"], "rows": [[2]]})
     monkeypatch.setattr(agent, "_client", lambda: object())
+    monkeypatch.setattr(evaluation, "get_setting", lambda name, default: default)
     monkeypatch.setattr(evaluation, "_git", lambda *args: "")
     monkeypatch.setattr(evaluation, "flush_langfuse", lambda: None)
     monkeypatch.setattr(evaluation, "summarize", lambda results: {"runs": len(results)})
     seen = []
 
     def run_case(selected, gold, *args):
-        seen.append((selected["id"], gold["rows"]))
+        seen.append((selected["id"], gold["rows"], args[2], args[3]))
         return {"run_error": None, "judge_error": None}
 
     monkeypatch.setattr(evaluation, "run_case", run_case)
     evaluation.main()
     report = json.loads(output.read_text(encoding="utf-8"))
-    assert seen == [("fixture", [[2]])]
+    assert seen == [("fixture", [[2]], "openai/gpt-6-luna", "openai/gpt-6-luna")]
+    assert report["model"] == report["judge_model"] == "openai/gpt-6-luna"
     assert report["task_file_sha256"] == hashlib.sha256(task_file.read_bytes()).hexdigest()
     assert report["latest_crash_date"] == "2025-01-31"
+    metrics_path = evaluation.ROOT / "src" / "evaluation_metrics.py"
+    assert report["source_sha256"][str(metrics_path.relative_to(evaluation.ROOT))] == (
+        hashlib.sha256(metrics_path.read_bytes()).hexdigest()
+    )
 
 
 def test_runner_rejects_full_snapshot_gold_on_different_fixture(monkeypatch, tmp_path):
