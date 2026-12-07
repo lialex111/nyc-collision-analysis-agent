@@ -9,10 +9,11 @@ from types import SimpleNamespace
 
 import pytest
 import httpx
+import psycopg
 import uvicorn
 from fastapi.testclient import TestClient
 
-from src import agent, api, tools
+from src import agent, api, quota, tools
 from src.tools import ToolSpec
 
 
@@ -343,6 +344,8 @@ def test_stream_pairs_skipped_tool_calls_when_limit_is_reached(monkeypatch):
 
 
 def test_api_sends_typed_sse_and_handles_stream_errors(monkeypatch):
+    monkeypatch.setattr(api, "reserve_request", lambda: True)
+
     def fake_stream(question):
         assert question == "Question?"
         yield {"type": "token", "text": "Hi", "turn": 1}
@@ -370,6 +373,7 @@ def test_api_sends_typed_sse_and_handles_stream_errors(monkeypatch):
 
 
 def test_api_flushes_events_before_the_next_step_finishes(monkeypatch):
+    monkeypatch.setattr(api, "reserve_request", lambda: True)
     release = Event()
 
     def fake_stream(question):
@@ -408,3 +412,63 @@ def test_api_flushes_events_before_the_next_step_finishes(monkeypatch):
         thread.join(timeout=5)
         listener.close()
     assert not thread.is_alive()
+
+
+@pytest.mark.parametrize(
+    ("origin", "status"),
+    [
+        ("http://localhost:5173", 200),
+        ("https://nyc-collision-agent.vercel.app", 200),
+        ("https://unrelated.example", 400),
+    ],
+)
+def test_api_cors_preflight(origin, status, monkeypatch):
+    monkeypatch.setattr(api, "reserve_request", lambda: pytest.fail("Preflight must not consume quota"))
+    response = TestClient(api.app).options(
+        "/chat/stream",
+        headers={
+            "Origin": origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+    assert response.status_code == status
+    assert response.headers.get("access-control-allow-origin") == (origin if status == 200 else None)
+
+
+def test_api_rejects_requests_when_daily_quota_is_exhausted(monkeypatch):
+    monkeypatch.setattr(api, "reserve_request", lambda: False)
+    monkeypatch.setattr(api, "stream_agent", lambda question: pytest.fail("Agent must not run"))
+
+    response = TestClient(api.app).post(
+        "/chat/stream",
+        json={"question": "Question?"},
+        headers={"Origin": "https://nyc-collision-agent.vercel.app"},
+    )
+
+    assert response.status_code == 429
+    assert response.json()["detail"] == "Daily limit reached. Try again after midnight UTC."
+    assert response.headers["access-control-allow-origin"] == "https://nyc-collision-agent.vercel.app"
+
+
+@pytest.mark.parametrize("error", [RuntimeError, psycopg.OperationalError])
+def test_api_fails_closed_when_quota_is_unavailable(monkeypatch, error):
+    def unavailable():
+        raise error("sensitive details")
+
+    monkeypatch.setattr(api, "reserve_request", unavailable)
+    monkeypatch.setattr(api, "stream_agent", lambda question: pytest.fail("Agent must not run"))
+
+    response = TestClient(api.app).post("/chat/stream", json={"question": "Question?"})
+
+    assert response.status_code == 503
+    assert "sensitive details" not in response.text
+
+
+def test_api_fails_closed_when_quota_configuration_is_missing(monkeypatch):
+    monkeypatch.setattr(quota, "get_setting", lambda name: "")
+    monkeypatch.setattr(api, "stream_agent", lambda question: pytest.fail("Agent must not run"))
+
+    response = TestClient(api.app).post("/chat/stream", json={"question": "Question?"})
+
+    assert response.status_code == 503

@@ -1,33 +1,26 @@
 # NYC Collision Analysis Agent
 
-## Run locally
+## Deployment tools
 
-Set `OPENROUTER_API_KEY` and `DATABASE_READONLY_URL` in the root `.env`.
-Python analysis also requires `E2B_API_KEY`; Langfuse keys are optional.
-Install the Python dependencies and start the API from the project root:
+The project uses Neon for its PostgreSQL database, Google Cloud Run for the backend API service, and
+Vercel for the frontend. The API is built with Docker and Cloud Build, and
+credentials are stored in Google Secret Manager.
 
-```
-python -m pip install -r requirements.txt
-python -m uvicorn src.api:app --host 127.0.0.1 --port 8000
-```
+The public demo has a shared global limit of 100 requests per UTC day.
 
-In another terminal, with Node.js 22.18 or newer:
+## App and development tools
 
-```
-cd frontend
-npm install
-npm run dev
-```
+The agent uses OpenRouter to access AI models and LangGraph to coordinate model
+calls and analysis tools. When a question needs Python analysis, E2B runs the
+code in a sandbox using results from the database. Langfuse can optionally
+trace agent runs and tool activity.
 
-Open `http://localhost:5173` to ask a question. Analysis steps expand to show
-the SQL or Python and a result preview; step errors appear in their own cards.
-The agent can also render line or bar charts with up to 100 data points.
-To use a different API URL, set `VITE_API_URL` in `frontend/.env.local` before
-starting or building the frontend. Vite variables are public, so do not put
-secrets in them.
+The backend API uses FastAPI to accept questions and stream responses. The
+frontend is built with React and TypeScript, with Vite handling the build and
+Recharts displaying line and bar charts.
 
-The API is for local development: it has no authentication or rate limit.
-Do not expose it publicly without adding abuse protection and configuring CORS.
+The project uses pytest for Python tests and GitHub Actions to run tests and an
+evaluation workflow when changes are pushed.
 
 ## Data sources
 
@@ -93,6 +86,46 @@ Source records may contain missing or inconsistent values. The person data
 used here contains identifiers and crash date/time, but no demographics or
 person-level injury details. Answers reflect the fields and snapshot available
 to the agent, not every detail in the original records.
+
+## Run locally
+
+Use a local PostgreSQL database containing the collision snapshot
+tables. Create the clean views with `sql/clean_views.sql`, then set up the
+reader and quota roles using `sql/create_reader_role.sql` and
+`sql/create_daily_quota.sql`. Set passwords for both roles. These setup scripts
+are intended to be run once on a fresh setup.
+
+Create a root `.env` using `.env.example` as a reference. Set
+`DATABASE_READONLY_URL` and `QUOTA_DATABASE_URL` to the corresponding local
+PostgreSQL role connections, and set `OPENROUTER_API_KEY` for model calls.
+Python analysis also requires `E2B_API_KEY`; Langfuse keys are optional.
+OpenRouter and E2B remain external services even when the app runs locally.
+
+Install the Python dependencies and start the API from the project root:
+
+```
+python -m pip install -r requirements.txt
+python -m uvicorn src.api:app --host 127.0.0.1 --port 8000
+```
+
+In another terminal, with Node.js 22.18 or newer:
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` to ask a question. Analysis steps expand to show
+the SQL or Python and a result preview; step errors appear in their own cards.
+Answers support Markdown formatting, and the agent can also render line or bar
+charts with up to 100 data points.
+For local development, leave `VITE_API_URL` unset or set it to
+`http://localhost:8000` in `frontend/.env.local` before starting the frontend.
+Vite variables are public, so do not put secrets in them.
+
+The API has no user authentication. The shared daily quota also applies to
+local requests when using the configured quota database.
 
 ## Graded evaluation tasks
 

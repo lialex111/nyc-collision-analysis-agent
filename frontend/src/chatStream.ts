@@ -124,6 +124,7 @@ export async function readChatStream(
     body: JSON.stringify({ question }),
     signal,
   })
+  if (response.status === 429) throw new Error('Daily limit reached. Try again after midnight UTC.')
   if (!response.ok) throw new Error(`Request failed (HTTP ${response.status}).`)
   if (!response.body) throw new Error('The server did not return a stream.')
 

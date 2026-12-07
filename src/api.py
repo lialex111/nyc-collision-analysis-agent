@@ -5,12 +5,14 @@ from contextlib import asynccontextmanager, closing
 from threading import Event
 from typing import Any, AsyncIterator
 
-from fastapi import FastAPI
+import psycopg
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 
 from src.agent import stream_agent
+from src.quota import reserve_request
 from src.tracing import flush_langfuse
 
 logger = logging.getLogger(__name__)
@@ -27,7 +29,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="NYC Collision Analysis Agent", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173", "https://nyc-collision-agent.vercel.app"],
     allow_methods=["POST"],
     allow_headers=["Content-Type"],
 )
@@ -89,6 +91,16 @@ async def _events(question: str) -> AsyncIterator[str]:
 
 @app.post("/chat/stream")
 async def chat_stream(request: ChatRequest) -> StreamingResponse:
+    try:
+        allowed = await asyncio.to_thread(reserve_request)
+    except (psycopg.Error, RuntimeError) as exc:
+        logger.error("Quota check failed: %s", type(exc).__name__)
+        raise HTTPException(status_code=503, detail="Daily quota is unavailable.") from exc
+    if not allowed:
+        raise HTTPException(
+            status_code=429,
+            detail="Daily limit reached. Try again after midnight UTC.",
+        )
     return StreamingResponse(
         _events(request.question),
         media_type="text/event-stream",

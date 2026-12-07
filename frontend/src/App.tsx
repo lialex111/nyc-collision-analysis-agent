@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { readChatStream } from './chatStream'
 import type { ChartData, ChatEvent, Citation } from './chatStream'
+import MarkdownAnswer from './MarkdownAnswer'
 import './App.css'
 
 const Chart = lazy(() => import('./Chart'))
@@ -148,13 +149,13 @@ function App() {
           <h2>{submitted}</h2>
           {(answer || running) && (
             <div className="answer" aria-live="polite">
-              {answer || 'Analyzing…'}
+              {answer ? <MarkdownAnswer text={answer} /> : 'Analyzing…'}
             </div>
           )}
           {error && <p className="error" role="alert">{error}</p>}
           {chart && <Suspense fallback={<p>Loading chart…</p>}><Chart chart={chart} /></Suspense>}
           {steps.length > 0 && (
-            <section aria-label="Analysis steps">
+            <section className="analysis-steps" aria-label="Analysis steps">
               <h3>Analysis steps</h3>
               {steps.map((step, index) => (
                 <details className="step" key={step.id} open>

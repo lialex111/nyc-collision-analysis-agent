@@ -53,6 +53,18 @@ test('reports an incomplete stream instead of treating it as success', async () 
   }
 })
 
+test('reports when the daily request limit has been reached', async () => {
+  const fetchMock = mock.method(globalThis, 'fetch', async () => new Response(null, { status: 429 }))
+  try {
+    await assert.rejects(
+      readChatStream('http://localhost:8000', 'Question?', () => {}, new AbortController().signal),
+      /Daily limit reached.*midnight UTC/,
+    )
+  } finally {
+    fetchMock.mock.restore()
+  }
+})
+
 test('rejects events with mismatched types', async () => {
   const fetchMock = mock.method(globalThis, 'fetch', async () =>
     response([new TextEncoder().encode('event: token\ndata: {"type":"final","text":"oops"}\n\n')]),
