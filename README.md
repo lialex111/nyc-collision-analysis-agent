@@ -6,6 +6,9 @@ The project uses Neon for its PostgreSQL database, Google Cloud Run for the back
 Vercel for the frontend. The API is built with Docker and Cloud Build, and
 credentials are stored in Google Secret Manager.
 
+The [Cloud Monitoring dashboard](https://console.cloud.google.com/monitoring/dashboards/custom/a57e24af-98fe-4727-a5c7-88f3b2043496?project=nyc-collision-analysis-agent)
+tracks API 5xx errors, P95 latency, and reported model cost.
+
 The public demo has a shared global limit of 100 requests per UTC day.
 
 ## App and development tools

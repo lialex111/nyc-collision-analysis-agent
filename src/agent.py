@@ -1,9 +1,11 @@
 import argparse
 import html
 import json
+import logging
 import math
 import operator
 import random
+import sys
 import time
 from dataclasses import dataclass
 from collections.abc import Callable, Generator
@@ -35,6 +37,12 @@ MODEL_TIMEOUT_SECONDS = 30.0
 MAX_RETRIES = 2
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 MAX_TOOL_OUTPUT_CHARS = 32_000
+
+usage_logger = logging.getLogger("model_usage")
+usage_logger.setLevel(logging.INFO)
+usage_logger.propagate = False
+if not usage_logger.handlers:
+    usage_logger.addHandler(logging.StreamHandler(sys.stdout))
 
 FEW_SHOT_EXAMPLES = """\
 The following are examples from the December 5, 2026 snapshot. They illustrate
@@ -256,6 +264,7 @@ def _stream_model(
         if remaining <= 0:
             raise TimeoutError("Agent deadline exceeded.")
         stream = None
+        token_usage: tuple[int, int, float | None] | None = None
         try:
             stream = client.chat.completions.create(
                 model=model,
@@ -269,7 +278,6 @@ def _stream_model(
             )
             text_parts: list[str] = []
             calls: dict[int, dict[str, Any]] = {}
-            token_usage: tuple[int, int, float | None] | None = None
             finish_reason = None
             for chunk in stream:
                 if time.monotonic() >= deadline:
@@ -323,6 +331,11 @@ def _stream_model(
             time.sleep(min(random.uniform(0, min(2.0, 0.5 * (2**retry))), remaining))
         finally:
             if stream is not None:
+                usage_logger.info(json.dumps({
+                    "event": "model_usage",
+                    "model": model,
+                    "cost": token_usage[2] if token_usage is not None else None,
+                }, separators=(",", ":")))
                 stream.close()
     raise RuntimeError("Model stream retry loop ended unexpectedly.")
 

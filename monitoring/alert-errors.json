@@ -1,0 +1,12 @@
+{
+  "displayName": "NYC collision API - HTTP 5xx rate over 5%",
+  "combiner": "OR",
+  "conditions": [{
+    "displayName": "5xx percentage over 5 minutes",
+    "conditionPrometheusQueryLanguage": {
+      "query": "100 * (sum(rate(run_googleapis_com:request_count{monitored_resource=\"cloud_run_revision\",service_name=\"nyc-collision-api\",location=\"us-east5\",response_code_class=\"5xx\"}[5m])) or vector(0)) / sum(rate(run_googleapis_com:request_count{monitored_resource=\"cloud_run_revision\",service_name=\"nyc-collision-api\",location=\"us-east5\"}[5m])) > 5",
+      "duration": "0s",
+      "evaluationInterval": "60s"
+    }
+  }]
+}

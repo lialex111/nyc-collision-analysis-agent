@@ -1,0 +1,12 @@
+{
+  "displayName": "NYC collision API - model cost over $5 per 24 hours",
+  "combiner": "OR",
+  "conditions": [{
+    "displayName": "Reported model cost over rolling 24 hours",
+    "conditionPrometheusQueryLanguage": {
+      "query": "sum(increase(logging_googleapis_com:user_nyc_model_cost_usd_sum{monitored_resource=\"cloud_run_revision\",service_name=\"nyc-collision-api\",location=\"us-east5\"}[24h])) > 5",
+      "duration": "0s",
+      "evaluationInterval": "60s"
+    }
+  }]
+}

@@ -1,0 +1,44 @@
+{
+  "displayName": "NYC collision API observability",
+  "gridLayout": {
+    "columns": "1",
+    "widgets": [
+      {
+        "title": "HTTP 5xx requests (% over 5 minutes)",
+        "xyChart": {
+          "dataSets": [{
+            "timeSeriesQuery": {
+              "prometheusQuery": "100 * (sum(rate(run_googleapis_com:request_count{monitored_resource=\"cloud_run_revision\",service_name=\"nyc-collision-api\",location=\"us-east5\",response_code_class=\"5xx\"}[5m])) or vector(0)) / sum(rate(run_googleapis_com:request_count{monitored_resource=\"cloud_run_revision\",service_name=\"nyc-collision-api\",location=\"us-east5\"}[5m]))"
+            },
+            "plotType": "LINE"
+          }],
+          "yAxis": {"label": "%", "scale": "LINEAR"}
+        }
+      },
+      {
+        "title": "P95 request latency (seconds over 5 minutes)",
+        "xyChart": {
+          "dataSets": [{
+            "timeSeriesQuery": {
+              "prometheusQuery": "histogram_quantile(0.95, sum by (le) (rate(run_googleapis_com:request_latencies_bucket{monitored_resource=\"cloud_run_revision\",service_name=\"nyc-collision-api\",location=\"us-east5\"}[5m]))) / 1000"
+            },
+            "plotType": "LINE"
+          }],
+          "yAxis": {"label": "seconds", "scale": "LINEAR"}
+        }
+      },
+      {
+        "title": "Reported model cost (USD, rolling 24 hours)",
+        "xyChart": {
+          "dataSets": [{
+            "timeSeriesQuery": {
+              "prometheusQuery": "sum(increase(logging_googleapis_com:user_nyc_model_cost_usd_sum{monitored_resource=\"cloud_run_revision\",service_name=\"nyc-collision-api\",location=\"us-east5\"}[24h]))"
+            },
+            "plotType": "LINE"
+          }],
+          "yAxis": {"label": "USD", "scale": "LINEAR"}
+        }
+      }
+    ]
+  }
+}

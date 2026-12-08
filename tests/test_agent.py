@@ -264,6 +264,39 @@ def test_agent_records_reported_cost_and_marks_missing_cost_unknown():
     assert missing.model_cost_usd is None
 
 
+def test_model_usage_logs_each_call_without_sensitive_content(monkeypatch):
+    logs = []
+    monkeypatch.setattr(agent.usage_logger, "info", logs.append)
+    client = FakeClient([FakeMessage(content="private answer")])
+    create = client.create
+
+    def with_cost(**kwargs):
+        stream = create(**kwargs)
+        chunks = list(stream)
+        chunks[-1].usage.cost = 0.003
+        return iter(chunks)
+
+    class CostStream:
+        def __init__(self, kwargs):
+            self.kwargs = kwargs
+
+        def __iter__(self):
+            return with_cost(**self.kwargs)
+
+        def close(self):
+            pass
+
+    client.chat.completions.create = lambda **kwargs: CostStream(kwargs)
+    agent.run_agent("private question", client=client)
+    assert [json.loads(entry) for entry in logs] == [{
+        "event": "model_usage", "model": "openai/gpt-6-luna", "cost": 0.003,
+    }]
+
+    logs.clear()
+    agent.run_agent("private question", client=FakeClient([FakeMessage(content="answer")]))
+    assert json.loads(logs[0])["cost"] is None
+
+
 def test_agent_returns_validated_chart_data():
     chart = {
         "type": "line",

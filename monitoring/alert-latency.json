@@ -1,0 +1,12 @@
+{
+  "displayName": "NYC collision API - P95 latency over 60 seconds",
+  "combiner": "OR",
+  "conditions": [{
+    "displayName": "P95 latency over 5 minutes",
+    "conditionPrometheusQueryLanguage": {
+      "query": "histogram_quantile(0.95, sum by (le) (rate(run_googleapis_com:request_latencies_bucket{monitored_resource=\"cloud_run_revision\",service_name=\"nyc-collision-api\",location=\"us-east5\"}[5m]))) / 1000 > 60",
+      "duration": "0s",
+      "evaluationInterval": "60s"
+    }
+  }]
+}

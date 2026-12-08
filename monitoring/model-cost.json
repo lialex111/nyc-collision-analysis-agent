@@ -1,0 +1,17 @@
+{
+  "description": "Provider-reported model cost in USD per completed or interrupted model stream.",
+  "filter": "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"nyc-collision-api\" AND resource.labels.location=\"us-east5\" AND jsonPayload.event=\"model_usage\" AND jsonPayload.cost>=0",
+  "metricDescriptor": {
+    "metricKind": "DELTA",
+    "valueType": "DISTRIBUTION",
+    "unit": "1"
+  },
+  "valueExtractor": "EXTRACT(jsonPayload.cost)",
+  "bucketOptions": {
+    "exponentialBuckets": {
+      "numFiniteBuckets": 30,
+      "growthFactor": 2,
+      "scale": 0.000001
+    }
+  }
+}
