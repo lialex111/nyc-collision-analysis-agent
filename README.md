@@ -14,6 +14,8 @@ exactly how it reached its answer.
 
 ## Demo
 
+**[Try the live demo here!](https://nyc-collision-agent.vercel.app/)**
+
 ![Demo of the NYC collision analysis agent](assets/nyc_query_demo.gif)
 
 ## Architecture
