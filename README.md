@@ -1,5 +1,17 @@
 # NYC Collision Analysis Agent
 
+Ask questions about New York City traffic crashes in plain English, and get answers backed by
+real data.
+
+The app uses years of public crash records from NYC Open Data, covering the crashes
+themselves, the vehicles involved, and the people involved. Type a question like "Which
+borough had the most pedestrian injuries in 2025?" and an AI assistant looks up the answer
+in the data, runs any calculations it needs, and replies with a short explanation and, when
+helpful, a chart.
+
+You can watch it work: each step it takes appears on screen as it happens, so you can see
+exactly how it reached its answer.
+
 ## Architecture
 
 A question goes from the browser to a FastAPI service on Cloud Run, where a LangGraph agent answers 
