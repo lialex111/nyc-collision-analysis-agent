@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
+import { LangfuseBrowserClient } from '@langfuse/browser'
 import { readChatStream } from './chatStream'
 import type { ChartData, ChatEvent, Citation } from './chatStream'
 import MarkdownAnswer from './MarkdownAnswer'
@@ -39,6 +40,13 @@ function resultPreview(result: unknown) {
 }
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+const langfusePublicKey = import.meta.env.VITE_LANGFUSE_PUBLIC_KEY
+const langfuse = langfusePublicKey
+  ? new LangfuseBrowserClient({
+      publicKey: langfusePublicKey,
+      baseUrl: import.meta.env.VITE_LANGFUSE_BASE_URL || 'https://cloud.langfuse.com',
+    })
+  : null
 
 function App() {
   const [question, setQuestion] = useState('')
@@ -47,8 +55,12 @@ function App() {
   const [steps, setSteps] = useState<Step[]>([])
   const [citations, setCitations] = useState<Citation[]>([])
   const [chart, setChart] = useState<ChartData | null>(null)
+  const [traceId, setTraceId] = useState<string | null>(null)
   const [running, setRunning] = useState(false)
   const [error, setError] = useState('')
+  const [feedbackValue, setFeedbackValue] = useState<number | null>(null)
+  const [feedbackComment, setFeedbackComment] = useState('')
+  const [feedbackState, setFeedbackState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const controller = useRef<AbortController | null>(null)
   const turn = useRef(0)
 
@@ -83,6 +95,7 @@ function App() {
       case 'final':
         if (event.answer !== null) setAnswer(event.answer)
         setChart(event.chart_data)
+        setTraceId(event.trace_id)
         if (event.stop_reason !== 'completed') {
           setError(`The agent stopped: ${event.stop_reason.replaceAll('_', ' ')}.`)
         }
@@ -90,6 +103,24 @@ function App() {
       case 'error':
         setError(event.message)
         break
+    }
+  }
+
+  async function submitFeedback() {
+    if (!langfuse || !traceId || feedbackValue === null || feedbackState === 'sending') return
+    setFeedbackState('sending')
+    try {
+      await langfuse.score({
+        traceId,
+        id: `user-feedback-${traceId}`,
+        name: 'user-feedback',
+        value: feedbackValue,
+        dataType: 'BOOLEAN',
+        comment: feedbackComment.trim() || undefined,
+      })
+      setFeedbackState('sent')
+    } catch {
+      setFeedbackState('error')
     }
   }
 
@@ -104,7 +135,11 @@ function App() {
     setSteps([])
     setCitations([])
     setChart(null)
+    setTraceId(null)
     setError('')
+    setFeedbackValue(null)
+    setFeedbackComment('')
+    setFeedbackState('idle')
     setRunning(true)
     try {
       await readChatStream(API_URL, question.trim(), onEvent, active.signal)
@@ -187,6 +222,61 @@ function App() {
                 </div>
               ))}
             </details>
+          )}
+          {traceId && langfuse && (
+            <section className="feedback" aria-label="Answer feedback">
+              {feedbackState === 'sent' ? (
+                <p role="status">Feedback sent. Thank you.</p>
+              ) : (
+                <>
+                  <h3>Was this answer helpful?</h3>
+                  <div className="feedback-choices" role="group" aria-label="Rate this answer">
+                    <button
+                      type="button"
+                      className={feedbackValue === 1 ? 'feedback-choice selected' : 'feedback-choice'}
+                      aria-pressed={feedbackValue === 1}
+                      disabled={feedbackState === 'sending'}
+                      onClick={() => {
+                        setFeedbackValue(1)
+                        setFeedbackState('idle')
+                      }}
+                    >
+                      👍 Helpful
+                    </button>
+                    <button
+                      type="button"
+                      className={feedbackValue === 0 ? 'feedback-choice selected' : 'feedback-choice'}
+                      aria-pressed={feedbackValue === 0}
+                      disabled={feedbackState === 'sending'}
+                      onClick={() => {
+                        setFeedbackValue(0)
+                        setFeedbackState('idle')
+                      }}
+                    >
+                      👎 Not helpful
+                    </button>
+                  </div>
+                  <label htmlFor="feedback-comment">Comment (optional)</label>
+                  <textarea
+                    id="feedback-comment"
+                    value={feedbackComment}
+                    onChange={(event) => setFeedbackComment(event.target.value)}
+                    maxLength={2000}
+                    rows={2}
+                  />
+                  <button
+                    type="button"
+                    disabled={feedbackValue === null || feedbackState === 'sending'}
+                    onClick={submitFeedback}
+                  >
+                    {feedbackState === 'sending' ? 'Sending…' : 'Send feedback'}
+                  </button>
+                  {feedbackState === 'error' && (
+                    <p className="error" role="alert">Feedback could not be sent. Please try again.</p>
+                  )}
+                </>
+              )}
+            </section>
           )}
         </section>
       )}

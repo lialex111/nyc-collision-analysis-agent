@@ -125,10 +125,23 @@ def test_stream_emits_call_before_tool_completes_and_pairs_results(monkeypatch):
     }
     assert rest[-1] == {
         "type": "final", "answer": "There are two.", "chart_data": None,
-        "stop_reason": "completed",
+        "stop_reason": "completed", "trace_id": None,
     }
     assert all(stream.closed for stream in client.streams)
     assert all(request["stream"] for request in client.requests)
+
+
+def test_stream_includes_langfuse_trace_id_in_final_event(monkeypatch):
+    monkeypatch.setattr(
+        agent, "request_trace",
+        lambda model: nullcontext(SimpleNamespace(trace_id="trace-123", update=lambda **kwargs: None)),
+    )
+    client = FakeStreamingClient([[chunk(content="Answer."), chunk(finish="stop")]])
+
+    events = list(agent.stream_agent("Question?", client=client))
+
+    assert events[-1]["type"] == "final"
+    assert events[-1]["trace_id"] == "trace-123"
 
 
 def test_tool_error_is_attached_to_step_and_agent_continues(monkeypatch):
@@ -349,7 +362,10 @@ def test_api_sends_typed_sse_and_handles_stream_errors(monkeypatch):
     def fake_stream(question):
         assert question == "Question?"
         yield {"type": "token", "text": "Hi", "turn": 1}
-        yield {"type": "final", "answer": "Hi", "chart_data": None, "stop_reason": "completed"}
+        yield {
+            "type": "final", "answer": "Hi", "chart_data": None,
+            "stop_reason": "completed", "trace_id": "trace-123",
+        }
 
     monkeypatch.setattr(api, "stream_agent", fake_stream)
     response = TestClient(api.app).post(
@@ -364,6 +380,7 @@ def test_api_sends_typed_sse_and_handles_stream_errors(monkeypatch):
         json.loads(line[6:]) for line in response.text.splitlines() if line.startswith("data: ")
     ]
     assert [event["type"] for event in events] == ["token", "final"]
+    assert events[-1]["trace_id"] == "trace-123"
     assert TestClient(api.app).post("/chat/stream", json={"question": "  "}).status_code == 422
 
     def broken_stream(question):

@@ -18,7 +18,7 @@ test('parses split UTF-8 SSE events and pairs tool events by step ID', async () 
     'event: tool_result\ndata: {"type":"tool_result","step_id":"1","result":{"rows":[[1]]},"is_error":false}\n\n',
     'event: token\ndata: {"type":"token","text":"café","turn":2}\n\n',
     'event: citations\ndata: {"type":"citations","citations":[]}\n\n',
-    'event: final\ndata: {"type":"final","answer":"café","chart_data":null,"stop_reason":"completed"}\n\n',
+    'event: final\ndata: {"type":"final","answer":"café","chart_data":null,"stop_reason":"completed","trace_id":"trace-123"}\n\n',
   ].join('')
   const bytes = new TextEncoder().encode(text)
   const parts = Array.from({ length: Math.ceil(bytes.length / 7) }, (_, index) =>
@@ -34,6 +34,7 @@ test('parses split UTF-8 SSE events and pairs tool events by step ID', async () 
     assert.equal(events[0].type === 'tool_call' && events[0].step_id, '1')
     assert.equal(events[1].type === 'tool_result' && events[1].step_id, '1')
     assert.equal(events[2].type === 'token' && events[2].text, 'café')
+    assert.equal(events[4].type === 'final' && events[4].trace_id, 'trace-123')
   } finally {
     fetchMock.mock.restore()
   }
@@ -82,7 +83,7 @@ test('rejects events with mismatched types', async () => {
 test('accepts valid chart data and rejects non-numeric series', async () => {
   const chart = { type: 'bar', x_key: 'borough', series: ['count'], data: [{ borough: 'Queens', count: 12 }] }
   const makeFinal = (chartData: unknown) => new TextEncoder().encode(
-    `event: final\ndata: ${JSON.stringify({ type: 'final', answer: 'Done', chart_data: chartData, stop_reason: 'completed' })}\n\n`,
+    `event: final\ndata: ${JSON.stringify({ type: 'final', answer: 'Done', chart_data: chartData, stop_reason: 'completed', trace_id: null })}\n\n`,
   )
   const fetchMock = mock.method(globalThis, 'fetch', async () => response([makeFinal(chart)]))
   const events: ChatEvent[] = []

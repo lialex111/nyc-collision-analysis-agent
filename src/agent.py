@@ -437,7 +437,10 @@ def stream_agent(
     )
     with sandbox_run() as python_session:
         graph = build_agent_graph(model_client, selected_model, python_session)
+        trace_id: str | None = None
         with request_trace(selected_model) as trace:
+            if trace is not None:
+                trace_id = trace.trace_id
             # LangGraph's automatic tracing includes state, which contains prompts and SQL.
             with tracing_context(enabled=False):
                 for mode, value in graph.stream(
@@ -469,6 +472,7 @@ def stream_agent(
             if state["chart_data"] is not None else None
         ),
         "stop_reason": state["stop_reason"],
+        "trace_id": trace_id,
     }
     return AgentResult(
         final_answer=state["final_answer"],

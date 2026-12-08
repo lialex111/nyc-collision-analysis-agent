@@ -110,6 +110,12 @@ PostgreSQL role connections, and set `OPENROUTER_API_KEY` for model calls.
 Python analysis also requires `E2B_API_KEY`; Langfuse keys are optional.
 OpenRouter and E2B remain external services even when the app runs locally.
 
+To enable user response feedback, set `LANGFUSE_PUBLIC_KEY` and
+`LANGFUSE_SECRET_KEY` in the root `.env`, and set `VITE_LANGFUSE_PUBLIC_KEY` in
+`frontend/.env.local`. The frontend key is exposed in the browser, so use a
+public key with only the permissions needed for response feedback. Never put
+the secret key in the frontend.
+
 Install the Python dependencies and start the API from the project root:
 
 ```

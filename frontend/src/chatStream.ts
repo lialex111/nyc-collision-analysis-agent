@@ -11,7 +11,7 @@ export type ChatEvent =
   | { type: 'tool_call'; step_id: string; tool: string; arguments: unknown }
   | { type: 'tool_result'; step_id: string; result: unknown; is_error: boolean }
   | { type: 'citations'; citations: Citation[] }
-  | { type: 'final'; answer: string | null; chart_data: ChartData | null; stop_reason: string }
+  | { type: 'final'; answer: string | null; chart_data: ChartData | null; stop_reason: string; trace_id: string | null }
   | { type: 'error'; message: string }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -100,8 +100,15 @@ function parseEvent(raw: string): ChatEvent | undefined {
     case 'final': {
       const chart = value.chart_data === null ? null : parseChart(value.chart_data)
       if ((value.answer === null || typeof value.answer === 'string') &&
-          chart !== undefined && typeof value.stop_reason === 'string') {
-        return { type: 'final', answer: value.answer, chart_data: chart, stop_reason: value.stop_reason }
+          chart !== undefined && typeof value.stop_reason === 'string' &&
+          (value.trace_id === null || typeof value.trace_id === 'string')) {
+        return {
+          type: 'final',
+          answer: value.answer,
+          chart_data: chart,
+          stop_reason: value.stop_reason,
+          trace_id: value.trace_id,
+        }
       }
       break
     }

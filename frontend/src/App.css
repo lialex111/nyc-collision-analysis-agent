@@ -31,6 +31,12 @@ summary { cursor: pointer; font-weight: 700; }
 pre { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: #f3f6f5; border-radius: 6px; padding: 12px; font-size: .82rem; max-height: 300px; }
 .citations { padding: 14px; }
 .citations h4 { margin-top: 14px; }
+.feedback { border-top: 1px solid #d5e2df; margin-top: 24px; padding-top: 8px; }
+.feedback-choices { display: flex; gap: 10px; margin-bottom: 16px; }
+button.feedback-choice { color: #126a65; background: #e6f1ef; }
+button.feedback-choice.selected { color: white; background: #126a65; }
+.feedback textarea { margin-bottom: 12px; }
+.feedback p[role="status"] { color: #52716a; }
 .chart { margin: 24px 0; }
 .chart figcaption { font-weight: 700; margin-bottom: 12px; }
 .chart-plot { width: 100%; height: 320px; }

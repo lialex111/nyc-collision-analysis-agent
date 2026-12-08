@@ -1,10 +1,17 @@
 from collections.abc import Iterator
 from contextlib import contextmanager
 from functools import lru_cache
+from typing import Any, Protocol
 
 from langfuse import Langfuse
 
 from src.config import get_setting
+
+
+class TraceObservation(Protocol):
+    trace_id: str
+
+    def update(self, *, output: Any = ...) -> None: ...
 
 
 @lru_cache(maxsize=1)
@@ -33,7 +40,7 @@ def get_langfuse() -> Langfuse | None:
 
 
 @contextmanager
-def request_trace(model: str) -> Iterator[object | None]:
+def request_trace(model: str) -> Iterator[TraceObservation | None]:
     client = get_langfuse()
     if client is None:
         yield None
