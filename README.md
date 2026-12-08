@@ -192,8 +192,6 @@ tables. Create the clean views with `sql/clean_views.sql`, then set up the
 reader and quota roles using `sql/create_reader_role.sql` and
 `sql/create_daily_quota.sql`. Set passwords for both roles. These setup scripts
 are intended to be run once on a fresh setup.
-For an existing quota database, run `sql/add_per_ip_daily_quota.sql` as the
-database owner before deploying the API change.
 
 Create a root `.env` using `.env.example` as a reference. Set
 `DATABASE_READONLY_URL` and `QUOTA_DATABASE_URL` to the corresponding local
