@@ -143,6 +143,27 @@ Vite variables are public, so do not put secrets in them.
 The API has no user authentication. The shared daily quota also applies to
 local requests when using the configured quota database.
 
+### Deploy the API to Cloud Run
+
+From the repository root, build and deploy the image using
+the project's Artifact Registry repository and Cloud Run service:
+
+```
+gcloud config set project nyc-collision-analysis-agent
+gcloud builds submit --tag us-east5-docker.pkg.dev/nyc-collision-analysis-agent/cloud-run-source-deploy/nyc-collision-api .
+gcloud run deploy nyc-collision-api --image us-east5-docker.pkg.dev/nyc-collision-analysis-agent/cloud-run-source-deploy/nyc-collision-api --region us-east5 --project nyc-collision-analysis-agent
+```
+
+### Deploy the frontend to Vercel
+
+Set the project root directory to `frontend`. To deploy manually with the Vercel
+CLI, run this from `frontend/`:
+
+```
+npx vercel link
+npx vercel --prod
+```
+
 ## Graded evaluation tasks
 
 Run the 30-question test evaluation against the configured snapshot:
