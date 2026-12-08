@@ -23,11 +23,12 @@ The backend API uses FastAPI to accept questions and stream responses. The
 frontend is built with React and TypeScript, with Vite handling the build and
 Recharts displaying line and bar charts.
 
-Input guardrails validate requests and tool arguments; output validation checks
-model output. Tool results are treated as untrusted and checked for prompt injection.
+Input guardrails validate requests and tool arguments, while output validation checks
+model responses. Tool results are treated as untrusted and checked for prompt injection.
 
-The project uses pytest for Python tests and GitHub Actions to run tests and an
-evaluation workflow when changes are pushed.
+We tune the system prompt on a development set and evaluate it on a separate, held-out
+test set to reduce overfitting. Pytest runs the Python tests, and GitHub Actions runs
+tests and evaluations whenever changes are pushed.
 
 ## Data sources
 
