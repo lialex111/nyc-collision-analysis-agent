@@ -1,5 +1,95 @@
 # NYC Collision Analysis Agent
 
+## Architecture
+
+A question goes from the browser to a FastAPI service on Cloud Run, where a LangGraph agent answers 
+it by querying a frozen snapshot of NYC collision data and, when needed, running Python in a sandbox. 
+Every step streams back to the UI as it happens.
+
+```mermaid
+flowchart LR
+user(["User"])
+
+subgraph vercel["Vercel"]
+   ui["React + TypeScript UI<br/>Vite, Recharts<br/>parses typed SSE events"]
+end
+
+subgraph gcp["Google Cloud"]
+   secrets["Secret Manager<br/>API keys, DB URLs"]
+   subgraph cloudrun["Cloud Run: nyc-collision-api"]
+       api["FastAPI<br/>POST /chat/stream"]
+       quota_check["Daily quota<br/>100 total, 10 per IP"]
+       subgraph agent_graph["LangGraph StateGraph"]
+           agent_node["agent node<br/>streams one model turn"]
+           tools_node["tools node<br/>one tool call per step<br/>max 8 steps, 8 tool calls, 60s"]
+       end
+       subgraph tools["Tools"]
+           schema_tools["list_tables<br/>describe_table"]
+           run_sql["run_sql<br/>one validated SELECT<br/>100-row cap"]
+           run_python["run_python"]
+           create_chart["create_chart<br/>validated chart data"]
+       end
+   end
+   gcm["Cloud Monitoring<br/>5xx, P95 latency, model cost"]
+end
+
+subgraph neon["Neon Postgres"]
+   quota_db[("agent_quota<br/>quota role")]
+   views[("clean views<br/>read-only role, 5s timeout")]
+   raw[("raw tables<br/>frozen snapshot")]
+end
+
+subgraph external["External services"]
+   openrouter["OpenRouter<br/>model set by OPENROUTER_MODEL"]
+   e2b["E2B sandbox<br/>no internet"]
+   langfuse["Langfuse (optional)<br/>traces, feedback scores"]
+end
+
+user --> ui
+ui -->|"question"| api
+api -.->|"typed SSE events"| ui
+api --> quota_check --> quota_db
+api --> agent_node
+agent_node <-->|"streamed chat completions"| openrouter
+agent_node -->|"tool calls"| tools_node
+tools_node -->|"untrusted tool output"| agent_node
+tools_node --> schema_tools & run_sql & run_python & create_chart
+schema_tools --> views
+run_sql --> views
+views --> raw
+run_python -->|"last SQL result as CSV"| e2b
+secrets -.-> cloudrun
+cloudrun -.->|"model_usage logs"| gcm
+agent_graph -.->|"traces"| langfuse
+ui -.->|"feedback"| langfuse
+
+classDef person fill:#F3F4F6,stroke:#4B5563,color:#111827
+classDef client fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
+classDef service fill:#E0E7FF,stroke:#4F46E5,color:#1E1B4B
+classDef agent fill:#EDE9FE,stroke:#7C3AED,color:#2E1065
+classDef tool fill:#FFEDD5,stroke:#EA580C,color:#7C2D12
+classDef data fill:#D1FAE5,stroke:#059669,color:#064E3B
+classDef external fill:#FEF3C7,stroke:#D97706,color:#78350F
+classDef ops fill:#F1F5F9,stroke:#64748B,color:#0F172A
+
+class user person
+class ui client
+class api,quota_check service
+class agent_node,tools_node agent
+class schema_tools,run_sql,run_python,create_chart tool
+class quota_db,views,raw data
+class openrouter,e2b,langfuse external
+class secrets,gcm ops
+
+style vercel fill:#2563EB1A,stroke:#2563EB,stroke-width:1px
+style gcp fill:#64748B14,stroke:#64748B,stroke-width:1px
+style cloudrun fill:#4F46E514,stroke:#4F46E5,stroke-width:1px
+style agent_graph fill:#7C3AED1A,stroke:#7C3AED,stroke-width:1px
+style tools fill:#EA580C1A,stroke:#EA580C,stroke-width:1px
+style neon fill:#0596691A,stroke:#059669,stroke-width:1px
+style external fill:#D977061A,stroke:#D97706,stroke-width:1px
+```
+
 ## Deployment tools
 
 The project uses Neon for its PostgreSQL database, Google Cloud Run for the backend API service, and
