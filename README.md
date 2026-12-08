@@ -12,6 +12,10 @@ helpful, a chart.
 You can watch it work: each step it takes appears on screen as it happens, so you can see
 exactly how it reached its answer.
 
+## Demo
+
+![Demo of the NYC collision analysis agent](assets/nyc_query_demo.gif)
+
 ## Architecture
 
 A question goes from the browser to a FastAPI service on Cloud Run, where a LangGraph agent answers 
