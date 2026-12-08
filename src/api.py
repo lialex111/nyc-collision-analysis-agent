@@ -1,4 +1,5 @@
 import asyncio
+import ipaddress
 import json
 import logging
 from contextlib import asynccontextmanager, closing
@@ -6,7 +7,7 @@ from threading import Event
 from typing import Any, AsyncIterator
 
 import psycopg
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, field_validator
@@ -90,9 +91,20 @@ async def _events(question: str) -> AsyncIterator[str]:
 
 
 @app.post("/chat/stream")
-async def chat_stream(request: ChatRequest) -> StreamingResponse:
+async def chat_stream(payload: ChatRequest, request: Request) -> StreamingResponse:
+    forwarded_for = request.headers.get("x-forwarded-for")
+    raw_ip = (
+        forwarded_for.split(",", 1)[0].strip()
+        if forwarded_for is not None
+        else request.client.host if request.client is not None else ""
+    )
     try:
-        allowed = await asyncio.to_thread(reserve_request)
+        client_ip = ipaddress.ip_address(raw_ip).compressed
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="A valid client IP is required.") from exc
+
+    try:
+        allowed = await asyncio.to_thread(reserve_request, client_ip)
     except (psycopg.Error, RuntimeError) as exc:
         logger.error("Quota check failed: %s", type(exc).__name__)
         raise HTTPException(status_code=503, detail="Daily quota is unavailable.") from exc
@@ -102,7 +114,7 @@ async def chat_stream(request: ChatRequest) -> StreamingResponse:
             detail="Daily limit reached. Try again after midnight UTC.",
         )
     return StreamingResponse(
-        _events(request.question),
+        _events(payload.question),
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )

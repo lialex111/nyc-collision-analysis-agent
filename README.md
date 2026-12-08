@@ -9,7 +9,8 @@ credentials are stored in Google Secret Manager.
 The [Google Cloud Monitoring dashboard](https://console.cloud.google.com/monitoring/dashboards/custom/a57e24af-98fe-4727-a5c7-88f3b2043496?project=nyc-collision-analysis-agent)
 tracks API 5xx errors, P95 latency, and reported model cost.
 
-The public demo has a shared global limit of 100 requests per UTC day.
+The public demo allows up to 100 requests per day, with a limit of 10 requests
+per IP.
 
 ## App and development tools
 
@@ -97,6 +98,8 @@ tables. Create the clean views with `sql/clean_views.sql`, then set up the
 reader and quota roles using `sql/create_reader_role.sql` and
 `sql/create_daily_quota.sql`. Set passwords for both roles. These setup scripts
 are intended to be run once on a fresh setup.
+For an existing quota database, run `sql/add_per_ip_daily_quota.sql` as the
+database owner before deploying the API change.
 
 Create a root `.env` using `.env.example` as a reference. Set
 `DATABASE_READONLY_URL` and `QUOTA_DATABASE_URL` to the corresponding local

@@ -344,7 +344,7 @@ def test_stream_pairs_skipped_tool_calls_when_limit_is_reached(monkeypatch):
 
 
 def test_api_sends_typed_sse_and_handles_stream_errors(monkeypatch):
-    monkeypatch.setattr(api, "reserve_request", lambda: True)
+    monkeypatch.setattr(api, "reserve_request", lambda client_ip: True)
 
     def fake_stream(question):
         assert question == "Question?"
@@ -352,7 +352,11 @@ def test_api_sends_typed_sse_and_handles_stream_errors(monkeypatch):
         yield {"type": "final", "answer": "Hi", "chart_data": None, "stop_reason": "completed"}
 
     monkeypatch.setattr(api, "stream_agent", fake_stream)
-    response = TestClient(api.app).post("/chat/stream", json={"question": "Question?"})
+    response = TestClient(api.app).post(
+        "/chat/stream",
+        json={"question": "Question?"},
+        headers={"X-Forwarded-For": "203.0.113.7"},
+    )
 
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("text/event-stream")
@@ -367,13 +371,17 @@ def test_api_sends_typed_sse_and_handles_stream_errors(monkeypatch):
         yield
 
     monkeypatch.setattr(api, "stream_agent", broken_stream)
-    response = TestClient(api.app).post("/chat/stream", json={"question": "Question?"})
+    response = TestClient(api.app).post(
+        "/chat/stream",
+        json={"question": "Question?"},
+        headers={"X-Forwarded-For": "203.0.113.7"},
+    )
     assert "event: error" in response.text
     assert "sensitive details" not in response.text
 
 
 def test_api_flushes_events_before_the_next_step_finishes(monkeypatch):
-    monkeypatch.setattr(api, "reserve_request", lambda: True)
+    monkeypatch.setattr(api, "reserve_request", lambda client_ip: True)
     release = Event()
 
     def fake_stream(question):
@@ -398,7 +406,10 @@ def test_api_flushes_events_before_the_next_step_finishes(monkeypatch):
         assert server.started
         with httpx.Client(timeout=5, trust_env=False) as client:
             with client.stream(
-                "POST", f"http://127.0.0.1:{port}/chat/stream", json={"question": "Question?"}
+                "POST",
+                f"http://127.0.0.1:{port}/chat/stream",
+                json={"question": "Question?"},
+                headers={"X-Forwarded-For": "203.0.113.7"},
             ) as response:
                 lines = response.iter_lines()
                 assert next(lines) == "event: tool_call"
@@ -423,7 +434,10 @@ def test_api_flushes_events_before_the_next_step_finishes(monkeypatch):
     ],
 )
 def test_api_cors_preflight(origin, status, monkeypatch):
-    monkeypatch.setattr(api, "reserve_request", lambda: pytest.fail("Preflight must not consume quota"))
+    monkeypatch.setattr(
+        api, "reserve_request",
+        lambda client_ip: pytest.fail("Preflight must not consume quota"),
+    )
     response = TestClient(api.app).options(
         "/chat/stream",
         headers={
@@ -437,13 +451,16 @@ def test_api_cors_preflight(origin, status, monkeypatch):
 
 
 def test_api_rejects_requests_when_daily_quota_is_exhausted(monkeypatch):
-    monkeypatch.setattr(api, "reserve_request", lambda: False)
+    monkeypatch.setattr(api, "reserve_request", lambda client_ip: False)
     monkeypatch.setattr(api, "stream_agent", lambda question: pytest.fail("Agent must not run"))
 
     response = TestClient(api.app).post(
         "/chat/stream",
         json={"question": "Question?"},
-        headers={"Origin": "https://nyc-collision-agent.vercel.app"},
+        headers={
+            "Origin": "https://nyc-collision-agent.vercel.app",
+            "X-Forwarded-For": "203.0.113.7",
+        },
     )
 
     assert response.status_code == 429
@@ -453,13 +470,17 @@ def test_api_rejects_requests_when_daily_quota_is_exhausted(monkeypatch):
 
 @pytest.mark.parametrize("error", [RuntimeError, psycopg.OperationalError])
 def test_api_fails_closed_when_quota_is_unavailable(monkeypatch, error):
-    def unavailable():
+    def unavailable(client_ip: str):
         raise error("sensitive details")
 
     monkeypatch.setattr(api, "reserve_request", unavailable)
     monkeypatch.setattr(api, "stream_agent", lambda question: pytest.fail("Agent must not run"))
 
-    response = TestClient(api.app).post("/chat/stream", json={"question": "Question?"})
+    response = TestClient(api.app).post(
+        "/chat/stream",
+        json={"question": "Question?"},
+        headers={"X-Forwarded-For": "203.0.113.7"},
+    )
 
     assert response.status_code == 503
     assert "sensitive details" not in response.text
@@ -469,6 +490,48 @@ def test_api_fails_closed_when_quota_configuration_is_missing(monkeypatch):
     monkeypatch.setattr(quota, "get_setting", lambda name: "")
     monkeypatch.setattr(api, "stream_agent", lambda question: pytest.fail("Agent must not run"))
 
-    response = TestClient(api.app).post("/chat/stream", json={"question": "Question?"})
+    response = TestClient(api.app).post(
+        "/chat/stream",
+        json={"question": "Question?"},
+        headers={"X-Forwarded-For": "203.0.113.7"},
+    )
 
     assert response.status_code == 503
+
+
+def test_api_uses_first_forwarded_ip_for_daily_quota(monkeypatch):
+    reserved_ips = []
+    monkeypatch.setattr(
+        api, "reserve_request",
+        lambda client_ip: reserved_ips.append(client_ip) or True,
+    )
+    monkeypatch.setattr(
+        api,
+        "stream_agent",
+        lambda question: iter([{"type": "final", "answer": "Hi", "chart_data": None}]),
+    )
+
+    response = TestClient(api.app).post(
+        "/chat/stream",
+        json={"question": "Question?"},
+        headers={"X-Forwarded-For": "198.51.100.24, 10.0.0.1"},
+    )
+
+    assert response.status_code == 200
+    assert reserved_ips == ["198.51.100.24"]
+
+
+def test_api_rejects_invalid_forwarded_ip_before_quota_check(monkeypatch):
+    monkeypatch.setattr(
+        api, "reserve_request",
+        lambda client_ip: pytest.fail("Invalid IP must not consume quota"),
+    )
+    monkeypatch.setattr(api, "stream_agent", lambda question: pytest.fail("Agent must not run"))
+
+    response = TestClient(api.app).post(
+        "/chat/stream",
+        json={"question": "Question?"},
+        headers={"X-Forwarded-For": "not-an-ip, 10.0.0.1"},
+    )
+
+    assert response.status_code == 400
