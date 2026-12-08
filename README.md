@@ -3,7 +3,7 @@
 Ask questions about New York City traffic crashes in plain English, and get answers backed by
 real data.
 
-The app uses years of public crash records from NYC Open Data, covering the crashes
+The app uses public crash records from NYC Open Data, covering the crashes
 themselves, the vehicles involved, and the people involved. Type a question like "Which
 borough had the most pedestrian injuries in 2025?" and an AI assistant looks up the answer
 in the data, runs any calculations it needs, and replies with a short explanation and, when
@@ -114,8 +114,7 @@ The project uses Neon for its PostgreSQL database, Google Cloud Run for the back
 Vercel for the frontend. The API is built with Docker and Cloud Build, and
 credentials are stored in Google Secret Manager.
 
-The [Google Cloud Monitoring dashboard](https://console.cloud.google.com/monitoring/dashboards/custom/a57e24af-98fe-4727-a5c7-88f3b2043496?project=nyc-collision-analysis-agent)
-tracks API 5xx errors, P95 latency, and reported model cost.
+The Google Cloud Monitoring dashboard tracks API 5xx errors, P95 latency, and reported model cost.
 
 The public demo allows up to 100 requests per day, with a limit of 10 requests
 per IP.
