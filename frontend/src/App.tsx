@@ -235,8 +235,7 @@ function App() {
           <section className="hero">
             <p className="eyebrow">NYC Open Data · AI analyst</p>
             <h1>
-              Ask anything about <span className="gradient-text">three years</span> of{' '}
-              <span className="gradient-text">NYC traffic crashes</span>.
+              Ask anything about <span className="gradient-text">NYC traffic crashes</span>
             </h1>
             <p className="lede">
               The agent writes SQL against the collision records, runs Python when it needs to,
