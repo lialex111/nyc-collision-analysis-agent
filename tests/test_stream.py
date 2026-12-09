@@ -516,7 +516,10 @@ def test_api_fails_closed_when_quota_configuration_is_missing(monkeypatch):
     assert response.status_code == 503
 
 
-def test_api_uses_first_forwarded_ip_for_daily_quota(monkeypatch):
+PEER = ("192.0.2.10", 50000)
+
+
+def _reserved_ips_for(monkeypatch, forwarded_for: str | None, proxies: str | None = None):
     reserved_ips = []
     monkeypatch.setattr(
         api, "reserve_request",
@@ -527,18 +530,53 @@ def test_api_uses_first_forwarded_ip_for_daily_quota(monkeypatch):
         "stream_agent",
         lambda question: iter([{"type": "final", "answer": "Hi", "chart_data": None}]),
     )
+    monkeypatch.setattr(
+        api,
+        "get_setting",
+        lambda name, default="": proxies if name == "TRUSTED_PROXY_COUNT" and proxies is not None else default,
+    )
+    headers = {"X-Forwarded-For": forwarded_for} if forwarded_for is not None else {}
 
-    response = TestClient(api.app).post(
-        "/chat/stream",
-        json={"question": "Question?"},
-        headers={"X-Forwarded-For": "198.51.100.24, 10.0.0.1"},
+    response = TestClient(api.app, client=PEER).post(
+        "/chat/stream", json={"question": "Question?"}, headers=headers
     )
 
     assert response.status_code == 200
-    assert reserved_ips == ["198.51.100.24"]
+    return reserved_ips
 
 
-def test_api_rejects_invalid_forwarded_ip_before_quota_check(monkeypatch):
+def test_api_uses_ip_appended_by_cloud_run_for_daily_quota(monkeypatch):
+    # Cloud Run's front end appends the address it saw to the end of the header.
+    assert _reserved_ips_for(monkeypatch, "198.51.100.24") == ["198.51.100.24"]
+
+
+def test_api_ignores_client_supplied_forwarded_entries(monkeypatch):
+    # A client that sends its own header cannot choose which IP is charged.
+    spoofed = "203.0.113.1, 203.0.113.2, 198.51.100.24"
+
+    assert _reserved_ips_for(monkeypatch, spoofed) == ["198.51.100.24"]
+
+
+def test_api_honours_extra_trusted_proxy_hops(monkeypatch):
+    # Behind an external load balancer: client-supplied, client, load balancer.
+    forwarded = "203.0.113.1, 198.51.100.24, 35.191.0.1"
+
+    assert _reserved_ips_for(monkeypatch, forwarded, proxies="2") == ["198.51.100.24"]
+
+
+def test_api_ignores_forwarded_header_when_no_proxy_is_trusted(monkeypatch):
+    assert _reserved_ips_for(monkeypatch, "203.0.113.1", proxies="0") == [PEER[0]]
+
+
+def test_api_uses_peer_address_without_forwarded_header(monkeypatch):
+    assert _reserved_ips_for(monkeypatch, None) == [PEER[0]]
+
+
+@pytest.mark.parametrize(
+    "forwarded_for",
+    ["10.0.0.1, not-an-ip", "", "198.51.100.24, "],
+)
+def test_api_rejects_invalid_forwarded_ip_before_quota_check(monkeypatch, forwarded_for):
     monkeypatch.setattr(
         api, "reserve_request",
         lambda client_ip: pytest.fail("Invalid IP must not consume quota"),
@@ -548,7 +586,26 @@ def test_api_rejects_invalid_forwarded_ip_before_quota_check(monkeypatch):
     response = TestClient(api.app).post(
         "/chat/stream",
         json={"question": "Question?"},
-        headers={"X-Forwarded-For": "not-an-ip, 10.0.0.1"},
+        headers={"X-Forwarded-For": forwarded_for},
     )
 
     assert response.status_code == 400
+
+
+def test_api_fails_closed_on_invalid_proxy_count(monkeypatch):
+    monkeypatch.setattr(
+        api, "get_setting",
+        lambda name, default="": "-1" if name == "TRUSTED_PROXY_COUNT" else default,
+    )
+    monkeypatch.setattr(
+        api, "reserve_request",
+        lambda client_ip: pytest.fail("Misconfiguration must not consume quota"),
+    )
+
+    response = TestClient(api.app, raise_server_exceptions=False).post(
+        "/chat/stream",
+        json={"question": "Question?"},
+        headers={"X-Forwarded-For": "198.51.100.24"},
+    )
+
+    assert response.status_code == 500

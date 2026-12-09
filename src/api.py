@@ -13,6 +13,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 
 from src.agent import stream_agent
+from src.config import get_setting
 from src.quota import reserve_request
 from src.tracing import flush_langfuse
 
@@ -45,6 +46,36 @@ class ChatRequest(BaseModel):
         if not value.strip():
             raise ValueError("Question must not be blank.")
         return value
+
+
+def _trusted_proxy_count() -> int:
+    value = get_setting("TRUSTED_PROXY_COUNT", "1")
+    try:
+        count = int(value)
+    except ValueError as exc:
+        raise RuntimeError("TRUSTED_PROXY_COUNT must be a non-negative integer.") from exc
+    if count < 0:
+        raise RuntimeError("TRUSTED_PROXY_COUNT must be a non-negative integer.")
+    return count
+
+
+def _client_ip(request: Request) -> str:
+    """Return the client IP that the nearest trusted proxy observed.
+
+    Each proxy appends the address it received the request from to the end of
+    X-Forwarded-For, and clients can put anything at the start. Cloud Run's
+    front end is one trusted proxy, so the client is the last entry; with an
+    external load balancer in front of Cloud Run, set TRUSTED_PROXY_COUNT=2.
+    With TRUSTED_PROXY_COUNT=0 the header is ignored.
+    """
+    proxies = _trusted_proxy_count()
+    forwarded_for = request.headers.get("x-forwarded-for")
+    if proxies and forwarded_for is not None:
+        entries = [entry.strip() for entry in forwarded_for.split(",")]
+        raw_ip = entries[-proxies] if len(entries) >= proxies else ""
+    else:
+        raw_ip = request.client.host if request.client is not None else ""
+    return ipaddress.ip_address(raw_ip).compressed
 
 
 def _sse(event: dict[str, Any]) -> str:
@@ -92,14 +123,8 @@ async def _events(question: str) -> AsyncIterator[str]:
 
 @app.post("/chat/stream")
 async def chat_stream(payload: ChatRequest, request: Request) -> StreamingResponse:
-    forwarded_for = request.headers.get("x-forwarded-for")
-    raw_ip = (
-        forwarded_for.split(",", 1)[0].strip()
-        if forwarded_for is not None
-        else request.client.host if request.client is not None else ""
-    )
     try:
-        client_ip = ipaddress.ip_address(raw_ip).compressed
+        client_ip = _client_ip(request)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail="A valid client IP is required.") from exc
 
