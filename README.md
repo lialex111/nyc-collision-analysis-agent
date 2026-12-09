@@ -18,6 +18,37 @@ exactly how it reached its answer.
 
 ![Demo of the NYC collision analysis agent](assets/nyc_query_demo.gif)
 
+## Evaluation results
+
+I measured the agent on a 30-question held-out test set, using GPT-6 Luna as the judge,
+and compared a baseline run against an improved run on the same questions.
+
+| Metric | Before | After |
+| --- | --- | --- |
+| Task success | 16/30 (53%) | 27/30 (90%) |
+| Valid tool calls | 85/121 (70%) | 118/119 (99%) |
+| Mean latency | 11.0 s | 7.8 s |
+| Agent model cost (30 questions) | $0.034 | $0.016 |
+
+Across the 30 paired questions, the improved version won 11 and lost none; the other 19 tied. 
+The 95% confidence interval for the gain in success rate, based on the paired differences, is 
++19 to +54 percentage points.
+
+**What changed between the runs**
+
+- **Model:** switched the agent from GPT-4o mini to GPT-6 Luna. Luna did best in earlier
+ paired comparisons of GPT mini models against GPT-4o mini.
+- **System prompt:** added rules targeting failures found on the dev set, then measured the effect on the separate test set
+  - Explain relevant data limitations, including what a failed match can't establish.
+  - A collision-only join doesn't identify a person's vehicle.
+  - Reported contributing factors are not verified causes or distinct-crash counts.
+  - Several raw contributing-factor categories are merged into null in the clean views.
+
+The full comparison is in
+[`results/paired_comparison_20261207.json`](results/paired_comparison_20261207.json). See
+[Graded evaluation tasks](#graded-evaluation-tasks) to run it yourself.
+
+
 ## Architecture
 
 A question goes from the browser to a FastAPI service on Cloud Run, where a LangGraph agent answers 
